@@ -30,11 +30,25 @@
   .lines-bg{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
   .veil{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 55% 60% at 50% 50%,rgba(10,10,10,.85) 0%,rgba(10,10,10,.4) 60%,rgba(10,10,10,0) 100%)}
   main{position:relative;z-index:1}
+  .music{position:fixed;top:18px;right:18px;z-index:2;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(227,194,115,.6);background:rgba(10,10,10,.6);color:#E3C273;font:600 13px Inter,system-ui,sans-serif;letter-spacing:.5px;cursor:pointer}
+  .music:hover{background:#E3C273;color:#0A0A0A}
+  .music[hidden]{display:none}
+  .bars{display:flex;align-items:flex-end;gap:2px;height:12px}
+  .bars i{display:block;width:2px;height:4px;background:currentColor;border-radius:1px}
+  .music.on .bars i{animation:eq .9s ease-in-out infinite}
+  .music.on .bars i:nth-child(2){animation-delay:.2s}
+  .music.on .bars i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+  @media (prefers-reduced-motion: reduce){.music.on .bars i{animation:none;height:8px}}
 </style>
 </head>
 <body>
 <canvas class="lines-bg" id="lines" aria-hidden="true"></canvas>
 <div class="veil"></div>
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="Play background music" hidden>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicLabel">Play music</span>
+</button>
+<audio id="bgm" src="/music.mp3" loop preload="none"></audio>
 <main>
   <img class="logo" src="/logo.png" alt="DLens logo" width="140" height="140">
   <div class="name">DLens</div>
@@ -102,6 +116,26 @@
   raf = requestAnimationFrame(loop);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(loop);
+  });
+})();
+</script>
+<script>
+(function () {
+  const btn = document.getElementById('music');
+  const label = document.getElementById('musicLabel');
+  const audio = document.getElementById('bgm');
+  audio.volume = 0.35;
+  // Show the button only if music.mp3 exists on the site
+  fetch('/music.mp3', { method: 'HEAD' }).then(r => { if (r.ok && (r.headers.get('content-type') || '').startsWith('audio')) btn.hidden = false; }).catch(() => {});
+  function set(on) {
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on);
+    btn.setAttribute('aria-label', on ? 'Pause background music' : 'Play background music');
+    label.textContent = on ? 'Music on' : 'Play music';
+  }
+  btn.addEventListener('click', () => {
+    if (audio.paused) { audio.play().then(() => set(true)).catch(() => set(false)); }
+    else { audio.pause(); set(false); }
   });
 })();
 </script>
