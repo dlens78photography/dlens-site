@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<title>DLens Photography CRM</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/crm/crm.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/crm/">D<span>Lens</span> <small>CRM</small></a>
+  <div class="who" id="who" hidden><span id="me"></span><button type="button" class="out" id="logout">Log out</button></div>
+</header>
+
+<main class="wrap" id="login-view" hidden>
+  <form class="login" id="login-form" novalidate>
+    <h1>Log in</h1>
+    <p class="hint">DLens Photography login.</p>
+    <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="login-err" role="alert"></p>
+    <button class="btn" type="submit" id="login-btn">Log in</button>
+  </form>
+</main>
+
+<main class="wrap" id="app" hidden>
+  <nav class="views" aria-label="CRM sections">
+    <button type="button" data-view="leads" aria-current="page">Leads</button>
+    <button type="button" data-view="bookings">Bookings</button>
+    <button type="button" data-view="calendar">Calendar</button>
+    <button type="button" data-view="money">Money</button>
+    <button type="button" data-view="delivery">Delivery <b id="dlate" hidden></b></button>
+    <button type="button" data-view="wishes" hidden>Wishes <b id="wpend" hidden></b></button>
+    <button type="button" data-view="settings">Settings</button>
+  </nav>
+  <div id="leads-view">
+  <div class="head">
+    <h1>Leads</h1>
+    <button class="btn" id="add-btn" type="button">+ Add lead</button>
+  </div>
+  <p class="due" id="due" hidden></p>
+
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="Filter by status" id="tabs"></div>
+    <input id="q" type="search" placeholder="Search name, phone or venue" aria-label="Search leads" autocomplete="off">
+  </div>
+
+  <p class="msg" id="msg" role="status" aria-live="polite">Loading leads…</p>
+  <ul class="list" id="list"></ul>
+  </div>
+
+  <div id="bookings-view" hidden>
+    <div class="head">
+      <h1>Bookings</h1>
+      <button class="btn" id="badd-btn" type="button">+ New booking</button>
+    </div>
+    <div class="bar">
+      <div class="tabs" role="tablist" aria-label="Filter bookings" id="btabs"></div>
+      <input id="bq" type="search" placeholder="Search name, phone, venue or package" aria-label="Search bookings" autocomplete="off">
+    </div>
+    <p class="msg" id="bmsg" role="status" aria-live="polite"></p>
+    <ul class="list" id="blist"></ul>
+  </div>
+
+  <div id="calendar-view" hidden>
+    <div class="head cal-head">
+      <h1 id="cal-title">Calendar</h1>
+      <div class="cal-nav">
+        <button class="btn sm ghost" type="button" id="cal-prev" aria-label="Previous month">&#8249;</button>
+        <button class="btn sm ghost" type="button" id="cal-today">This month</button>
+        <button class="btn sm ghost" type="button" id="cal-next" aria-label="Next month">&#8250;</button>
+      </div>
+    </div>
+    <p class="msg" id="cmsg" role="status" aria-live="polite"></p>
+    <div class="cal" id="cal" role="grid" aria-labelledby="cal-title"></div>
+    <h2 class="agenda-h">This month</h2>
+    <div id="agenda"></div>
+  </div>
+
+  <div id="money-view" hidden>
+    <div class="head">
+      <h1>Money</h1>
+      <div class="head-btns"><button class="btn sm ghost" id="mquote-btn" type="button">+ Quote</button><button class="btn sm" id="minv-btn" type="button">+ Invoice</button></div>
+    </div>
+    <div class="tiles" id="mtiles"></div>
+    <div class="tabs" role="tablist" aria-label="Money sections" id="mtabs"></div>
+    <p class="msg" id="mmsg" role="status" aria-live="polite"></p>
+    <ul class="list" id="mlist"></ul>
+  </div>
+
+  <div id="delivery-view" hidden>
+    <div class="head"><h1>Delivery</h1></div>
+    <p class="hint wl-hint">Photos, films and albums still to send, across all bookings. Add items from a booking card.</p>
+    <div class="tabs" role="tablist" aria-label="Filter delivery" id="dtabs"></div>
+    <p class="msg" id="dmsg" role="status" aria-live="polite"></p>
+    <ul class="list" id="dlist"></ul>
+  </div>
+
+  <div id="settings-view" hidden>
+    <div class="head"><h1>Settings</h1></div>
+    <p class="hint wl-hint">These details print on every quote and invoice.</p>
+    <form class="add-form settings" id="sform" novalidate>
+      <label>Business name<input name="business_name" maxlength="120"></label>
+      <label>Address<textarea name="address" rows="2" maxlength="2000"></textarea></label>
+      <div class="two">
+        <label>Phone<input name="phone" maxlength="120"></label>
+        <label>Email<input name="email" type="email" maxlength="120"></label>
+      </div>
+      <label>UPI ID (optional)<input name="upi_id" maxlength="120" autocapitalize="none" spellcheck="false" placeholder="e.g. dlens@okhdfcbank"></label>
+      <label>Bank details (optional)<textarea name="bank_details" rows="3" maxlength="2000" placeholder="Account name, account number, IFSC, bank"></textarea></label>
+      <label>Usual terms on quotes<textarea name="quote_terms" rows="4" maxlength="2000" placeholder="e.g. 50% advance to block the date. Balance before the album is printed."></textarea></label>
+      <label>Usual note on invoices<textarea name="invoice_terms" rows="3" maxlength="2000"></textarea></label>
+      <p class="err" id="serr" role="alert"></p>
+      <div class="row"><span class="saved" id="ssaved"></span><button class="btn" type="submit" id="ssave">Save settings</button></div>
+    </form>
+  </div>
+
+  <div id="wishes-view" hidden>
+    <div class="head"><h1>Wishes</h1></div>
+    <p class="hint wl-hint">Guests' wishes from the couples' pages. A wish shows on the couple's page only after you approve it.</p>
+    <div class="tabs" role="tablist" aria-label="Filter wishes" id="wtabs"></div>
+    <p class="msg" id="wmsg" role="status" aria-live="polite"></p>
+    <ul class="list" id="wlist"></ul>
+  </div>
+</main>
+
+<dialog id="add">
+  <form method="dialog" id="add-form" class="add-form">
+    <h2>Add a lead</h2>
+    <p class="hint">For enquiries that came by phone, WhatsApp or Instagram. Website enquiries are added automatically.</p>
+    <label>Name<input name="name" required maxlength="80" autocomplete="off"></label>
+    <label>Phone<input name="phone" type="tel" required maxlength="20" autocomplete="off"></label>
+    <label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="off"></label>
+    <div class="two">
+      <label>Event<select name="event_type"><option>Wedding</option><option>Pre-Wedding</option><option>Engagement</option><option>Maternity / Newborn</option><option>Kids / Family</option><option>Portraits</option><option>Brand / Products</option><option>Events</option><option>Film / Video</option><option>Other</option></select></label>
+      <label>Event date<input name="event_date" type="date"></label>
+    </div>
+    <div class="two">
+      <label>Venue / city<input name="venue" maxlength="120"></label>
+      <label>Came from<select name="source"><option value="whatsapp">WhatsApp</option><option value="phone">Phone call</option><option value="instagram">Instagram</option><option value="referral">Referral</option><option value="walk-in">Walk-in</option><option value="other">Other</option></select></label>
+    </div>
+    <label>Notes<textarea name="notes" rows="3" maxlength="4000"></textarea></label>
+    <p class="err" id="add-err" role="alert"></p>
+    <div class="row"><button class="btn ghost" value="cancel" type="button" id="add-cancel">Cancel</button><button class="btn" type="submit" id="add-save">Save lead</button></div>
+  </form>
+</dialog>
+
+<dialog id="bdlg">
+  <form method="dialog" id="bform" class="add-form">
+    <h2 id="bdlg-title">New booking</h2>
+    <label>Couple / client name<input name="name" required maxlength="80" autocomplete="off" placeholder="e.g. Ananya &amp; Rohan"></label>
+    <div class="two">
+      <label>Phone<input name="phone" type="tel" maxlength="20" autocomplete="off"></label>
+      <label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="off"></label>
+    </div>
+    <div class="two">
+      <label>Type<select name="kind"><option>Wedding</option><option>Pre-Wedding</option><option>Engagement</option><option>Maternity / Newborn</option><option>Kids / Family</option><option>Portraits</option><option>Brand / Products</option><option>Events</option><option>Film / Video</option><option>Other</option></select></label>
+      <label>Total amount (₹)<input name="amount" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="e.g. 350000"></label>
+    </div>
+    <label>Package / what's included<input name="package" maxlength="300" autocomplete="off" placeholder="e.g. Candid + traditional photos, cinematic film, 2 albums"></label>
+    <fieldset class="first-ev" id="bfirst">
+      <legend>First event</legend>
+      <div class="two">
+        <label>Event<input name="ev_name" list="ev-names" maxlength="40" placeholder="e.g. Wedding"></label>
+        <label>Date<input name="ev_date" type="date"></label>
+      </div>
+      <div class="two">
+        <label>Starts at<input name="ev_start" type="time"></label>
+        <label>Venue<input name="ev_venue" maxlength="160"></label>
+      </div>
+      <label>Team (who's shooting)<input name="ev_team" maxlength="200" placeholder="e.g. Saravana, Raghu"></label>
+      <p class="clash" id="bclash" role="alert" hidden></p>
+    </fieldset>
+    <label>Notes<textarea name="notes" rows="3" maxlength="4000"></textarea></label>
+    <p class="err" id="berr" role="alert"></p>
+    <div class="row"><button class="btn ghost" type="button" id="bcancel">Cancel</button><button class="btn" type="submit" id="bsave">Save booking</button></div>
+  </form>
+</dialog>
+
+<dialog id="edlg">
+  <form method="dialog" id="eform" class="add-form">
+    <h2 id="edlg-title">Add event</h2>
+    <p class="hint" id="edlg-for"></p>
+    <div class="two">
+      <label>Event<input name="name" list="ev-names" required maxlength="40" placeholder="e.g. Haldi"></label>
+      <label>Date<input name="date" type="date" required></label>
+    </div>
+    <p class="clash" id="eclash" role="alert" hidden></p>
+    <div class="two">
+      <label>Starts at<input name="start_time" type="time"></label>
+      <label>Ends at<input name="end_time" type="time"></label>
+    </div>
+    <label>Venue<input name="venue" maxlength="160"></label>
+    <label>Google Maps link (optional)<input name="map" maxlength="500" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
+    <label>Team (who's shooting)<input name="team" maxlength="200" placeholder="e.g. Saravana, Raghu"></label>
+    <label>Notes<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+    <p class="err" id="eerr" role="alert"></p>
+    <div class="row"><button class="btn ghost" type="button" id="ecancel">Cancel</button><button class="btn" type="submit" id="esave">Save event</button></div>
+  </form>
+</dialog>
+<dialog id="ddlg">
+  <form method="dialog" id="dform" class="add-form">
+    <h2 id="ddlg-title">New quote</h2>
+    <p class="hint" id="ddlg-for"></p>
+    <label>Client name<input name="client_name" required maxlength="80" autocomplete="off"></label>
+    <div class="two">
+      <label>Phone<input name="client_phone" type="tel" maxlength="20" autocomplete="off"></label>
+      <label>Email (optional)<input name="client_email" type="email" maxlength="120" autocomplete="off"></label>
+    </div>
+    <div class="two">
+      <label>Date<input name="issue_date" type="date"></label>
+      <label id="due-label">Valid until (optional)<input name="due_date" type="date"></label>
+    </div>
+    <fieldset class="first-ev items-box">
+      <legend>What's included</legend>
+      <div id="ditems"></div>
+      <button class="link-btn" type="button" id="dadd-item">+ Add line</button>
+    </fieldset>
+    <div class="two">
+      <label>Discount (₹, optional)<input name="discount" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+      <label>Status<select name="status" id="dstatus"></select></label>
+    </div>
+    <p class="dtotal" id="dtotal"></p>
+    <label>Notes and terms<textarea name="notes" rows="3" maxlength="2000" placeholder="Leave empty to use the usual terms from Settings"></textarea></label>
+    <p class="err" id="derr" role="alert"></p>
+    <div class="row"><button class="btn ghost" type="button" id="dcancel">Cancel</button><button class="btn" type="submit" id="dsave">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="pdlg">
+  <form method="dialog" id="pform" class="add-form">
+    <h2>Record a payment</h2>
+    <p class="hint" id="pdlg-for"></p>
+    <div class="two">
+      <label>Amount (₹)<input name="amount" inputmode="numeric" required maxlength="12" autocomplete="off"></label>
+      <label>Received on<input name="paid_on" type="date" required></label>
+    </div>
+    <div class="two">
+      <label>Paid by<select name="method"><option value="upi">UPI</option><option value="cash">Cash</option><option value="bank">Bank transfer</option><option value="cheque">Cheque</option><option value="card">Card</option><option value="other">Other</option></select></label>
+      <label id="pdoc-label">Against invoice<select name="doc_id" id="pdoc"></select></label>
+    </div>
+    <label>Note (optional)<input name="note" maxlength="300" autocomplete="off" placeholder="e.g. Advance, UPI ref 4321"></label>
+    <p class="err" id="perr" role="alert"></p>
+    <div class="row"><button class="btn ghost" type="button" id="pcancel">Cancel</button><button class="btn" type="submit" id="psave">Save payment</button></div>
+  </form>
+</dialog>
+
+<dialog id="vdlg">
+  <form method="dialog" id="vform" class="add-form">
+    <h2 id="vdlg-title">Add delivery item</h2>
+    <p class="hint" id="vdlg-for"></p>
+    <label>Item<input name="name" list="dl-names" required maxlength="80" placeholder="e.g. Edited photos"></label>
+    <div class="two">
+      <label>Due by<input name="due_date" type="date"></label>
+      <label>Who's on it<input name="owner" maxlength="60" placeholder="e.g. Raghu"></label>
+    </div>
+    <label>Link for the client (optional)<input name="link" maxlength="500" inputmode="url" placeholder="https://drive.google.com/..."></label>
+    <label>Notes<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+    <p class="err" id="verr" role="alert"></p>
+    <div class="row"><button class="btn ghost" type="button" id="vcancel">Cancel</button><button class="btn" type="submit" id="vsave">Save</button></div>
+  </form>
+</dialog>
+<dialog id="gdlg">
+  <form method="dialog" id="gform" class="add-form">
+    <h2 id="gdlg-title">New client gallery</h2>
+    <p class="hint" id="gdlg-for"></p>
+    <label id="gfolder-label">Google Drive folder link<input name="folder_url" required maxlength="500" inputmode="url" autocomplete="off" placeholder="https://drive.google.com/drive/folders/..."></label>
+    <p class="hint" id="gfolder-hint">In Drive, share the folder as “Anyone with the link – Viewer”, then copy its link. Sub-folders (Haldi, Wedding, Reception…) show as sections.</p>
+    <label>Title the couple sees<input name="title" maxlength="80" placeholder="Album selection"></label>
+    <label>Pick limit (optional)<input name="pick_limit" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Leave empty for no limit"></label>
+    <label class="check"><input type="checkbox" name="allow_download"> Let them download full-size photos</label>
+    <p class="err" id="gerr" role="alert"></p>
+    <div class="row"><button class="btn ghost" type="button" id="gcancel">Cancel</button><button class="btn" type="submit" id="gsave">Create gallery</button></div>
+  </form>
+</dialog>
+
+<dialog id="kdlg" class="wide">
+  <div class="add-form">
+    <h2 id="kdlg-title">Picks</h2>
+    <p class="hint" id="kdlg-sub"></p>
+    <div class="kgrid" id="kgrid"></div>
+    <label class="klabel" for="knames">File names, one per line</label>
+    <textarea id="knames" rows="5" readonly></textarea>
+    <div class="row"><button class="btn ghost" type="button" id="kclose">Close</button><button class="btn" type="button" id="kcopy">Copy file names</button></div>
+  </div>
+</dialog>
+<datalist id="dl-names"><option value="Edited photos"><option value="Teaser"><option value="Highlights film"><option value="Full film"><option value="Album design"><option value="Printed album"><option value="Reels"><option value="Raw photos"></datalist>
+<datalist id="ev-names"><option value="Engagement"><option value="Pre-wedding shoot"><option value="Haldi"><option value="Mehendi"><option value="Sangeet"><option value="Muhurtham"><option value="Wedding"><option value="Reception"><option value="Baby shower"><option value="Birthday"><option value="Shoot"></datalist>
+
+<script src="/crm/crm.js" defer></script>
+</body>
+</html>

@@ -40,6 +40,21 @@
   .music.on .bars i:nth-child(3){animation-delay:.4s}
   @keyframes eq{0%,100%{height:3px}50%{height:12px}}
   @media (prefers-reduced-motion: reduce){.music.on .bars i{animation:none;height:8px}}
+  .enq{width:100%;max-width:420px;margin-top:4px}
+  .enq summary{list-style:none;cursor:pointer;display:inline-block;padding:12px 22px;border:1.5px solid rgba(227,194,115,.6);border-radius:999px;color:#E3C273;font-weight:600;font-size:15px}
+  .enq summary::-webkit-details-marker{display:none}
+  .enq summary:hover{background:rgba(227,194,115,.12)}
+  .enq[open] summary{margin-bottom:14px}
+  .enq form{display:grid;gap:10px;text-align:left;background:rgba(20,20,20,.85);border:1px solid #2A2A2A;border-radius:16px;padding:18px}
+  .enq label{display:grid;gap:5px;font-size:13px;color:#BDBDBD;font-weight:500}
+  .enq input,.enq select,.enq textarea{font:inherit;font-size:15px;color:#F2F2F2;background:#0F0F0F;border:1px solid #333;border-radius:10px;padding:11px 12px;min-height:44px;width:100%}
+  .enq input:focus,.enq select:focus,.enq textarea:focus{outline:2px solid #E3C273;outline-offset:1px}
+  .enq .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .enq button{min-height:46px;border:0;border-radius:999px;background:#E3C273;color:#0A0A0A;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .enq button:disabled{opacity:.6}
+  .enq .note{font-size:14px;margin:0;min-height:1em;color:#E3C273}
+  .enq .hp{position:absolute;left:-9999px}
+  @media (max-width:420px){.enq .two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -56,6 +71,21 @@
   <h1>Coming soon</h1>
   <p class="tag">Your Story. Our Lens.</p>
   <a class="btn" href="https://instagram.com/dlens6photography" target="_blank" rel="noopener">Instagram · @dlens6photography</a>
+  <details class="enq">
+    <summary>Send an enquiry</summary>
+    <form id="enq" novalidate>
+      <label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label>Phone / WhatsApp<input name="phone" type="tel" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder="+91"></label>
+      <div class="two">
+        <label>Shoot type<select name="event_type"><option>Wedding</option><option>Pre-Wedding</option><option>Engagement</option><option>Maternity / Newborn</option><option>Kids / Family</option><option>Portraits</option><option>Brand / Products</option><option>Events</option><option>Film / Video</option><option>Other</option></select></label>
+        <label>Date (if fixed)<input name="event_date" type="date"></label>
+      </div>
+      <label>Message (optional)<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+      <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Send</button>
+      <p class="note" id="enq-note" role="status" aria-live="polite"></p>
+    </form>
+  </details>
   <a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Church+Street+Opposite+High+Gates+Hotel+Bengaluru+560001" target="_blank" rel="noopener">Church Street, Opposite to High Gates Hotel, Bengaluru – 560001</a>
   <div class="credit">Designed by NoviraVisuals</div>
 </main>
@@ -136,6 +166,27 @@
   btn.addEventListener('click', () => {
     if (audio.paused) { audio.play().then(() => set(true)).catch(() => set(false)); }
     else { audio.pause(); set(false); }
+  });
+})();
+</script>
+<script>
+(function () {
+  const f = document.getElementById('enq'), note = document.getElementById('enq-note');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(f));
+    if ((data.name || '').trim().length < 2) { note.textContent = 'Please add your name.'; f.name.focus(); return; }
+    if ((data.phone || '').replace(/\D/g, '').length < 10) { note.textContent = 'Please add a phone number we can call or WhatsApp.'; f.phone.focus(); return; }
+    const b = f.querySelector('button'); b.disabled = true; note.textContent = 'Sending…';
+    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(r => r.json().then(j => ({ ok: r.ok, j })))
+      .then(({ ok, j }) => {
+        if (ok && j.ok) { f.reset(); note.textContent = 'Thanks! We\u2019ll get back to you soon.'; }
+        else if (j.fields && j.fields.includes('phone')) note.textContent = 'That phone number doesn\u2019t look right. Please check it.';
+        else note.textContent = 'Couldn\u2019t send right now. Please DM us on Instagram.';
+      })
+      .catch(() => { note.textContent = 'Couldn\u2019t send right now. Please DM us on Instagram.'; })
+      .finally(() => { b.disabled = false; });
   });
 })();
 </script>
