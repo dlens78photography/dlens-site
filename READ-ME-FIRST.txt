@@ -1,0 +1,16 @@
+DLens website v1.0.2 - PREVIEW
+
+Your Coming soon page stays as it is. The new site opens at a separate address.
+
+1. Unzip this file.
+2. Open github.com, sign in as dlens78photography and open the dlens-site repo.
+3. Press "Add file", then "Upload files".
+4. Drag the whole folder called "new" onto the page.
+5. In the message box type: Add preview v1.0.2
+6. Press "Commit changes".
+7. Wait 1 to 2 minutes, then open https://dlensphotography.in/new/
+
+Search engines are asked not to list this preview.
+
+Do not delete anything else in the repo, such as admin, CRM or functions folders.
+READ-ME-FIRST.txt does not need to go to GitHub.
