@@ -231,3 +231,9 @@ dialog.wide{width:min(920px,94vw);max-width:none}
 .kpic img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:rgba(246,236,228,.06);display:block}
 .kpic span{display:block;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .klabel{font-size:13px;font-weight:600;color:var(--mute)}
+
+/* CRM version 1.0.1: Save and Cancel stay in view while a form scrolls */
+dialog{max-height:calc(100dvh - 24px);scroll-padding:16px 0 96px}
+dialog .add-form{padding-bottom:0}
+dialog .add-form>.row{position:sticky;bottom:0;z-index:2;margin:0 -20px;padding:12px 20px 14px;background:var(--panel);border-top:1px solid var(--line)}
+dialog .add-form>.err:not(:empty){position:sticky;bottom:71px;z-index:2;margin:0 -20px;padding:10px 20px;background:var(--panel)}
