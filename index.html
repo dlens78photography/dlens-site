@@ -8,7 +8,7 @@
 <meta property="og:title" content="DLens Photography &amp; Videography, Bengaluru"><meta property="og:description" content="Wedding photography and films in Bengaluru, covering South and North Indian weddings across Karnataka.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://dlensphotography.in/"><meta property="og:image" content="https://dlensphotography.in/assets/share.jpg">
 <link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png"><meta name="theme-color" content="#24110a">
-<!-- DLens site v1.0.6. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
+<!-- DLens site v1.0.7. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
 <style>
@@ -87,7 +87,7 @@ html:not(.gl):not(.gating) .nav{position:absolute}
 </style>
 <header class="nav" id="nav">
   <a class="logo" href="#top" data-brand>DLens</a>
-  <nav aria-label="Main"><a href="#events">Events</a><a href="#films">Films</a><a href="#frames">Frames</a><a href="#album">Album</a><a href="#more">Other shoots</a><a href="#enquire">Enquire</a></nav>
+  <nav aria-label="Main"><a href="#events">Events</a><a href="#films">Films</a><a href="#frames">Photos</a><a href="#album">Album</a><a href="#more">Other shoots</a><a href="#enquire">Enquire</a></nav>
   <a class="btn cta" href="#enquire">Check your date</a>
   <button class="btn line" id="menu" aria-expanded="false">Menu</button>
 </header>
@@ -103,7 +103,7 @@ html:not(.gl):not(.gating) .nav{position:absolute}
   <div class="pin"><div class="copy one">
     <h1>Wedding photography and films in Bengaluru</h1>
     <p>DLens covers South and North Indian weddings across Karnataka.</p>
-    <div class="row"><a class="btn" href="#enquire">Check your date</a><a class="btn line" href="#frames">See the frames</a></div>
+    <div class="row"><a class="btn" href="#enquire">Check your date</a><a class="btn line" href="#frames">See the photos</a></div>
     <fieldset id="style"><legend>Wedding style</legend><div class="chips">
       <label><input type="radio" name="style" id="st-south" value="south" checked><span>South Indian</span></label>
       <label><input type="radio" name="style" id="st-north" value="north"><span>North Indian</span></label>
@@ -190,22 +190,29 @@ html:not(.gl):not(.gating) .nav{position:absolute}
 .frames .top>div:first-child{flex:1 1 420px;display:grid;gap:16px}
 .arrows{display:flex;gap:10px}.arrows .btn{width:52px;padding:0;justify-content:center}
 #strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(20px,5vw,80px);padding:0 clamp(20px,5vw,80px) 18px;scrollbar-color:var(--rani) transparent}
-#strip figure{flex:0 0 clamp(230px,25vw,360px);margin:0;scroll-snap-align:start}
-#strip canvas,#strip img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--blush)}
+#strip{align-items:flex-start}#strip figure{flex:none;margin:0;scroll-snap-align:start}
+#strip button{display:block;padding:0;border:0;background:#43220f;cursor:zoom-in;height:clamp(260px,33vw,500px);aspect-ratio:var(--r);max-width:86vw}
+#strip img,#strip canvas{display:block;width:100%;height:100%;object-fit:cover}
+#view{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#120805;color:var(--cream)}
+#view[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#view img{width:100%;height:100%;object-fit:contain;min-height:0;user-select:none;-webkit-user-drag:none}
+#view div{display:flex;align-items:center;gap:10px;padding:12px clamp(14px,3vw,40px) calc(14px + env(safe-area-inset-bottom))}#view p{margin-right:auto}
+#view .btn{min-height:46px;padding-inline:18px}
 #strip figcaption{padding-top:10px;font-weight:500}
 .none{padding:0 clamp(20px,5vw,80px)}
 </style>
 <section class="frames" id="frames">
-  <div class="top"><div><h2>Frames</h2>
-    <p id="framesNote">These are samples taken inside the 3D scenes on this page. Real wedding photos will replace them.</p></div>
-    <div class="arrows"><button class="btn" id="prev" aria-label="Previous frames">←</button><button class="btn" id="next" aria-label="Next frames">→</button></div></div>
-  <div id="strip" tabindex="0" role="region" aria-label="Photo frames"></div>
+  <div class="top"><div><h2>Photos</h2>
+    <p id="framesNote">Tap a photo to see it full size.</p></div>
+    <div class="arrows"><button class="btn" id="prev" aria-label="Previous photos">←</button><button class="btn" id="next" aria-label="Next photos">→</button></div></div>
+  <div id="strip" tabindex="0" role="region" aria-label="Photo gallery"></div>
+  <dialog id="view" aria-label="Photo"><img id="big" alt=""><div><p id="cap"></p><button class="btn line" id="vprev" aria-label="Previous photo">←</button><button class="btn line" id="vnext" aria-label="Next photo">→</button><button class="btn" id="vclose">Close</button></div></dialog>
 </section>
 
 <section class="set flip" id="album" data-set="album" style="--b:var(--blush);--c:var(--maroon);height:240vh">
   <div class="pin"><div class="copy">
     <h2>Album</h2>
-    <p>You choose the photos and approve every page before we print. This one is filled with the frames above.</p>
+    <p>You choose the photos and approve every page before we print. This one is filled with the photos above.</p>
     <p class="tip">Scroll to turn the pages.</p>
   </div></div>
 </section>
@@ -278,7 +285,7 @@ footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:s
   <img src="assets/logo.webp" alt="DLens logo" width="150">
   <div class="who"><div class="big">Your Story. Our Lens.</div><p><span data-brand>DLens</span> Photography &amp; Videography</p></div>
   <div class="links"><a href="https://instagram.com/dlens6photography">Instagram @dlens6photography</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Church+Street+Opposite+High+Gates+Hotel+Bengaluru+560001">Church Street, Opposite to High Gates Hotel, Bengaluru 560001</a><button id="again">Open the temple doors again</button></div>
-  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.6</p>
+  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.7</p>
 </footer>
 
 <style>
@@ -313,9 +320,37 @@ const CONFIG = {
   name: 'DLens',
   whatsapp: '919916662380',          // country code + number, digits only, e.g. 919800000000
   email: 'capture@dlensphotography.in',
-  // Add real photos here and they replace the sample frames and fill the album:
-  // {src:'photos/haldi-01.jpg', alt:'Haldi in the courtyard'}
-  photos: [],
+  // Photos: [file name, width, height, caption, description]. Each one needs photos/NAME.jpg and photos/small/NAME.jpg
+  photos: [
+    ["akshate", 900, 600, "Akshate", "Akshate falling over the bride"],
+    ["bride-smiling", 600, 900, "The bride", "Bride in a jasmine garland, smiling at the groom"],
+    ["mangalsutra", 600, 900, "Mangalsutra", "Groom holding up the mangalsutra"],
+    ["muhurtham", 900, 600, "Muhurtham", "Bride and groom laughing together"],
+    ["couple-garlands", 900, 600, "Bride and groom", "Bride and groom in jasmine garlands and Mysore peta"],
+    ["marigold-couple", 600, 900, "Under the marigolds", "Couple under marigold strings"],
+    ["antarpata", 900, 600, "Behind the antarpata", "Bride’s jasmine hair and temple jewellery, with the groom across the antarpata"],
+    ["reception-couple", 900, 600, "Reception", "Couple with their heads together at the reception"],
+    ["bride-marigold", 600, 900, "The bride", "Bride holding a marigold garland"],
+    ["garlands", 900, 681, "Garlands", "Groom placing a garland on the bride"],
+    ["mehendi-hands", 900, 600, "Mehendi and green bangles", "Bride’s hands with mehendi, green bangles and gold"],
+    ["arundhati", 900, 594, "Arundhati darshana", "Groom showing the bride the Arundhati star"],
+    ["groom-antarpata", 900, 600, "The groom waits", "Groom standing behind the antarpata"],
+    ["bride-window", 600, 900, "The bride", "Bride sitting by a window"],
+    ["homa", 862, 900, "Homa", "Couple making an offering at the homa"],
+    ["lamp", 900, 600, "Deepa", "Brass lamp with jasmine"],
+    ["stairs", 900, 600, "On the stairs", "Couple sitting on marble stairs"],
+    ["bride-earring", 900, 600, "Getting ready", "Bride in temple jewellery"],
+    ["mehendi", 600, 900, "Mehendi", "Woman covering her face with mehendi hands"],
+    ["jewellery", 900, 600, "Temple jewellery", "Close view of a temple necklace"],
+    ["reception-kiss", 600, 900, "Reception", "Groom kissing the bride’s forehead"],
+    ["staircase", 860, 900, "A quiet minute", "Couple holding hands by a staircase"],
+    ["stage", 900, 600, "Reception stage", "Reception stage with flowers and a carved sofa"],
+    ["family", 900, 600, "Family", "Parents holding their baby girl"],
+    ["baby-portrait", 900, 600, "First portrait", "Baby girl in a blue dress on a pink carpet"],
+    ["family-hug", 900, 600, "With family", "Bride kissing a family member on the cheek"]
+  ],
+  // The 3D album uses these, in this order (upright, upright, wide, and so on)
+  album: ['bride-smiling','mangalsutra','akshate','bride-marigold','marigold-couple','couple-garlands','mehendi','reception-kiss','reception-couple','bride-window','homa','stairs'],
   events: {
     south: ['Nischitartha','Haldi','Mehendi','Oonjal','Muhurtham','Reception','Pre-wedding'],
     north: ['Haldi','Mehendi','Sangeet','Pheras','Reception','Pre-wedding'],
@@ -378,6 +413,15 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').tex
 // WhatsApp button: out of the way of the first buttons on phones, and of the enquiry form
 const chat=()=>$('chat').classList.toggle('off',(innerWidth<=800&&scrollY<innerHeight*.5)||$('enquire').getBoundingClientRect().top<innerHeight*.6);
 addEventListener('scroll',chat,{passive:true});addEventListener('resize',chat);addEventListener('load',chat);chat();
+// photo gallery and full-size view
+const pics=CONFIG.photos;let at=0;
+$('strip').innerHTML=pics.map(([n,w,h,c,a],i)=>`<figure><button data-i="${i}" style="--r:${w}/${h}" aria-label="Open photo: ${a}"><img src="photos/small/${n}.jpg" width="${w}" height="${h}" alt="${a}" loading="lazy" decoding="async"></button><figcaption>${c}</figcaption></figure>`).join('');
+const see=i=>{at=(i+pics.length)%pics.length;const [n,,,c,a]=pics[at];$('big').src=`photos/${n}.jpg`;$('big').alt=a;$('cap').textContent=c;for(const k of[at+1,at-1])new Image().src=`photos/${pics[(k+pics.length)%pics.length][0]}.jpg`};
+$('strip').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){see(+b.dataset.i);$('view').showModal()}});
+$('vprev').onclick=()=>see(at-1);$('vnext').onclick=()=>see(at+1);$('vclose').onclick=()=>$('view').close();
+$('view').onkeydown=e=>{if(e.key==='ArrowRight')see(at+1);if(e.key==='ArrowLeft')see(at-1)};
+{let x0=null;$('big').addEventListener('pointerdown',e=>x0=e.clientX);$('big').addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>45)see(at+(e.clientX<x0?1:-1));x0=null})}
+$('big').style.touchAction='pan-y pinch-zoom';$('big').draggable=false;
 const step=d=>$('strip').scrollBy({left:d*$('strip').clientWidth*.7,behavior:'smooth'});
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('strip').onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}};
@@ -395,7 +439,7 @@ const style=()=>document.body.dataset.style;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lerp=T.MathUtils.lerp, clamp=T.MathUtils.clamp, ease=x=>x*x*(3-2*x), V=(x,y,z)=>new T.Vector3(x,y,z);
 let gl;
-try{gl=new T.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.remove('gating');console.warn('WebGL:',e.message);$('framesNote').textContent='The 3D models need WebGL, which is switched off in this browser.'}
+try{gl=new T.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.remove('gating');console.warn('WebGL:',e.message);}
 if(gl){
 document.documentElement.classList.add('gl');
 gl.toneMapping=T.NeutralToneMapping;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;gl.setScissorTest(true);
@@ -821,10 +865,8 @@ let navFor='';
 function ui(){const mid=document.elementsFromPoint(innerWidth/2,30).find(e=>e.closest('section,footer'))?.closest('section,footer');const c=mid?getComputedStyle(mid).color:'#fff',k=c+(mid?.id||mid?.className);if(k!==navFor){navFor=k;$('nav').style.color=c;$('nav').style.background=!mid||mid.classList.contains('set')?'':getComputedStyle(mid).backgroundColor;document.querySelector('.cta').classList.toggle('dark',mid?.id==='events'||mid?.id==='album')}
 }
 
-/* ---------- sample frames ---------- */
-const stills=[],real=[];const samples=()=>real.length?real:stills.filter(x=>!x.st||style()==='both'||x.st===style());const allPics=()=>samples().map(x=>x.c);
-function shoot(s,o){size();const w=min(480,W0*dpr|0,H0*dpr*.8|0),h=w*1.25|0;aim(s,w/dpr,h/dpr,w/dpr,h/dpr,w/dpr/2,h/dpr/2,o);draw(s,0,0,w/dpr,h/dpr);const c=paint(480,600,x=>x.drawImage(gl.domElement,0,gl.domElement.height-h,w,h,0,0,480,600));return c}
-function hang(){const box=$('strip');box.replaceChildren(...samples().map(({c,cap})=>{const f=document.createElement('figure');if(c instanceof HTMLCanvasElement){c.setAttribute('role','img');c.setAttribute('aria-label',cap)}const k=document.createElement('figcaption');k.textContent=cap;f.append(c,k);return f}));sets.album?.fill()}
+/* ---------- album photos ---------- */
+const album=[];const allPics=()=>album;
 
 /* ---------- drag and tap ---------- */
 for(const v of views){let sx,sy,d0,t0,mv,id=null;
@@ -841,10 +883,8 @@ if(gate.on)document.documentElement.classList.add('live');if(!window.__still)req
 const rest=async()=>{while(gate.on&&gate.t>=0)await new Promise(r=>setTimeout(r,120));await tick()};
 for(const k of['mandapam','mandap','urli','bangles','nada','oonjal','dhol','drone','album','doors']){await rest();if(!sets[k])build[k]()}
 await tick();
-const takes=[['mandapam',{yaw:.6,zoom:.95,pitch:-.02,look:.3},'Muhurtham, wide',0,'south'],['oonjal',{yaw:.15,zoom:.62,pitch:-.02,look:-.35},'Oonjal, on the swing',0,'south'],['mandapam',{yaw:.42,zoom:.3,pitch:.0,look:-.95},'Muhurtham, the couple',0,'south'],['nada',{yaw:.35,zoom:.74,pitch:.1},'Nadaswaram and thavil',0,'south'],['mandap',{yaw:.5,zoom:.95,pitch:-.05,look:.3},'Pheras, wide',0,'north'],['bangles',{yaw:.35,zoom:.5,pitch:.1,look:.45},'Mehendi, bangles up close'],['urli',{yaw:.3,zoom:.62,pitch:.55,look:.1},'Haldi, from above'],['mandap',{yaw:.1,zoom:.36,pitch:-.05,look:-1.0},'Pheras, the couple',.12,'north'],['dhol',{yaw:.5,zoom:.72,pitch:.05},'Sangeet, the dhol',0,'north'],['drone',{yaw:-.2,zoom:.85,pitch:.5},'Petal drop'],['urli',{yaw:1,zoom:.42,pitch:-.12,look:.2},'Haldi, marigolds']];
-for(const[n,o,cap,p,st]of takes){const s=sets[n];s.p=p??0;s.update(1.2,0);s.spin.rotation.y=0;stills.push({c:shoot(s,o),cap,st});await rest()}
-hang();addEventListener('stylechange',()=>{hang()});
-if(CONFIG.photos.length){await Promise.all(CONFIG.photos.map(async({src,alt})=>{const c=new Image();c.src=src;c.alt=alt;try{await c.decode();real.push({c,cap:alt})}catch{}}));if(real.length){$('framesNote').textContent='Photos from recent weddings.';hang()}}
+for(const n of CONFIG.album){const im=new Image();im.src=`photos/small/${n}.jpg`;try{await im.decode();album.push(im)}catch{}}
+sets.album.fill();
 window.__ready=1;
 }
 </script>
