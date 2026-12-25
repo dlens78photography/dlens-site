@@ -45,7 +45,9 @@
     var sub = locked()
       ? 'Your picks have been sent. Ask us if you want to change anything.'
       : 'Tap the heart on the photos you want in your album. Your picks save as you go, so you can stop and come back to this link any time.' + (S.limit ? ' You can pick up to ' + S.limit + '.' : '');
-    app.appendChild(el('header', { cls: 'top' }, [el('div', { cls: 'studio', text: d.studio }), el('h1', { text: d.title }), el('p', { cls: 'sub', text: d.client + ' · ' + S.files.length + ' photos. ' + sub })]));
+    app.appendChild(el('header', { cls: 'top' }, [
+      el('div', { cls: 'brand' }, [el('img', { src: '/assets/logo.webp', alt: '', width: '88', height: '70', draggable: 'false' }), el('div', {}, [el('div', { cls: 'studio', text: d.studio }), el('div', { cls: 'tagline', text: 'Your Story. Our Lens.' })])]),
+      el('h1', { text: d.title }), el('p', { cls: 'sub', text: d.client + ' · ' + S.files.length + ' photos. ' + sub })]));
     var bar = el('div', { cls: 'bar' }, [el('div', { cls: 'bar-in', id: 'chips' })]);
     app.appendChild(bar);
     app.appendChild(el('main', { cls: 'grid', id: 'grid' }));

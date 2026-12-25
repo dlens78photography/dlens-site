@@ -5,7 +5,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .loading,.oops{padding:40vh 20px 0;text-align:center;color:#B9A39A}
 .oops a{color:#E3C273}
 header.top{padding:28px 18px 10px;max-width:1400px;margin:0 auto}
-.studio{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E3C273}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.brand img{width:88px;height:auto;flex:none}
+.studio{font:600 21px/1.2 Georgia,"Times New Roman",serif;color:#E3C273}
+.tagline{color:#F6ECE4;margin-top:3px}
+@media(min-width:700px){.brand img{width:116px}.studio{font-size:26px}.tagline{font-size:17px}}
 h1{font-size:clamp(24px,5vw,34px);font-weight:750;letter-spacing:-.03em;line-height:1.15;margin-top:6px}
 .sub{color:#B9A39A;margin-top:6px;max-width:60ch}
 .bar{position:sticky;top:0;z-index:5;background:rgba(20,10,12,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(227,194,115,.14)}
