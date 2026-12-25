@@ -8,7 +8,7 @@
 <meta property="og:title" content="DLens Photography &amp; Videography, Bengaluru"><meta property="og:description" content="Wedding photography and films in Bengaluru, covering South and North Indian weddings across Karnataka.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://dlensphotography.in/"><meta property="og:image" content="https://dlensphotography.in/assets/share.jpg">
 <link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png"><meta name="theme-color" content="#24110a">
-<!-- DLens site v1.0.5. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
+<!-- DLens site v1.0.6. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
 <style>
@@ -210,19 +210,23 @@ html:not(.gl):not(.gating) .nav{position:absolute}
   </div></div>
 </section>
 
-<section class="set films" id="more" data-set="camera" style="--b:var(--kumkum)">
-  <div class="pin"><div class="copy">
-    <h2 class="long">Other shoots</h2>
-    <dl>
-      <div><dt>Pre-wedding</dt><dd>Couple shoots before the wedding.</dd></div>
-      <div><dt>Portraits</dt><dd>One person or a group.</dd></div>
-      <div><dt>Maternity</dt><dd>Before and after the birth.</dd></div>
-      <div><dt>Kids</dt><dd>Alone or with family.</dd></div>
-      <div><dt>Brands</dt><dd>Product photos and videos.</dd></div>
-      <div><dt>Events</dt><dd>Company and family functions.</dd></div>
-    </dl>
-    <p class="tip">Tap the camera to fire the flash.</p>
-  </div></div>
+<style>
+.more{position:relative;background:var(--kumkum);color:var(--cream);padding:110px clamp(20px,5vw,80px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px 6vw;align-items:start}
+.more dl{margin:0;border-bottom:2px solid #fff3dc44}
+.more dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6px 24px;align-items:baseline;border-top:2px solid #fff3dc44;padding:20px 0 18px}
+.more dt{font:600 clamp(26px,2.7vw,38px)/1.15 "Playfair Display",Georgia,serif}.more dd{margin:0}
+@media(max-width:800px){.more{grid-template-columns:minmax(0,1fr);padding-block:80px 96px}.more dl div{grid-template-columns:minmax(0,1fr);padding:15px 0 13px;gap:2px}}
+</style>
+<section class="more" id="more">
+  <h2>Other shoots</h2>
+  <dl>
+    <div><dt>Pre-wedding</dt><dd>Couple shoots before the wedding.</dd></div>
+    <div><dt>Portraits</dt><dd>One person or a group.</dd></div>
+    <div><dt>Maternity</dt><dd>Before and after the birth.</dd></div>
+    <div><dt>Kids</dt><dd>Alone or with family.</dd></div>
+    <div><dt>Brands</dt><dd>Product photos and videos.</dd></div>
+    <div><dt>Events</dt><dd>Company and family functions.</dd></div>
+  </dl>
 </section>
 
 <style>
@@ -246,7 +250,7 @@ footer{background:#160a06;color:var(--cream);padding:56px clamp(20px,5vw,80px) 1
 footer .big{font:600 30px/1.2 "Playfair Display",serif;color:var(--brass)}
 footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:start}footer .links>*{padding:9px 0}footer button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;text-align:left}
 @media(max-width:900px){footer{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:800px){#more .tip{display:none}#more .copy{padding-bottom:104px}.hero .tip{display:none}.hero .copy{gap:12px;padding-bottom:28px}.hero .chips span{padding:10px 13px 7px;min-height:44px}.enq{grid-template-columns:minmax(0,1fr);padding-block:80px}form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.hero .tip{display:none}.hero .copy{gap:12px;padding-bottom:28px}.hero .chips span{padding:10px 13px 7px;min-height:44px}.enq{grid-template-columns:minmax(0,1fr);padding-block:80px}form{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="enq" id="enquire">
   <div class="side"><h2>Check your date</h2>
@@ -274,18 +278,15 @@ footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:s
   <img src="assets/logo.webp" alt="DLens logo" width="150">
   <div class="who"><div class="big">Your Story. Our Lens.</div><p><span data-brand>DLens</span> Photography &amp; Videography</p></div>
   <div class="links"><a href="https://instagram.com/dlens6photography">Instagram @dlens6photography</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Church+Street+Opposite+High+Gates+Hotel+Bengaluru+560001">Church Street, Opposite to High Gates Hotel, Bengaluru 560001</a><button id="again">Open the temple doors again</button></div>
-  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.5</p>
+  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.6</p>
 </footer>
 
 <style>
 #chat{position:fixed;z-index:6;right:clamp(14px,3vw,40px);bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:54px;padding:0 22px 0 18px;border-radius:6px;background:#17683c;color:#fff;font-weight:600;font-size:18px;text-decoration:none;box-shadow:0 6px 20px #0006;transition:opacity .25s,visibility .25s}
 #chat:hover{background:#1c7a47}#chat svg{width:26px;height:26px;flex:none}#chat.off,#nav.open~#chat{opacity:0;visibility:hidden}
-#flash{position:fixed;inset:0;background:#fff;z-index:9;pointer-events:none;opacity:0}
-#flash.on{animation:fl .5s}@keyframes fl{0%{opacity:.95}100%{opacity:0}}
 @media(max-width:800px){#chat{min-height:50px;font-size:17px;padding:0 18px 0 15px}}
 </style>
 <a id="chat" class="off" href="https://wa.me/919916662380"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>WhatsApp us</a>
-<div id="flash"></div>
 
 <style>
 /* phones */
@@ -303,7 +304,7 @@ footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:s
  .films dl{gap:4px}.films dl div{padding-top:4px;font-size:15px;line-height:1.3}.nav{padding-block:6px}
  .btn{min-height:44px}
 }
-@media(min-width:801px) and (max-height:460px){.copy .tip{display:none}.copy{font-size:15px;line-height:1.35;gap:7px}.hero legend{display:none}.hero .row .btn{min-height:40px;padding-inline:16px;font-size:15px}.hero .chips span{padding:8px 13px 5px;min-height:40px}#more dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px}#more dl div{grid-template-columns:minmax(0,1fr);gap:0}#snap span{display:none}#snap i{width:54px;height:54px}}
+@media(min-width:801px) and (max-height:460px){.copy .tip{display:none}.copy{font-size:15px;line-height:1.35;gap:7px}.hero legend{display:none}.hero .row .btn{min-height:40px;padding-inline:16px;font-size:15px}.hero .chips span{padding:8px 13px 5px;min-height:40px}}
 </style>
 
 <script>
@@ -537,50 +538,6 @@ doors(){
     L1.intensity=17+f*(sin(t*9)+sin(t*14.3))*1.6;L2.intensity=17+f*(sin(t*8.3)+sin(t*15.1))*1.6;L3.intensity=open*46;pm.size=.95+f*sin(t*7)*.03;
     for(const d of leaves){d.h.rotation.y=d.e*open*1.78;const j=ring>0?Math.exp(-ring*.9)*.5:.02*f;d.cells.forEach((c,i)=>{tmp.position.set(c[0],c[1],c[2]);tmp.rotation.set(0,0,sin(t*13+c[3])*j);tmp.scale.setScalar(1);tmp.updateMatrix();d.bells.setMatrixAt(i,tmp.matrix)});d.bells.instanceMatrix.needsUpdate=true;d.ring.rotation.x=-.12+sin(t*11)*j*.4}
     const c=s.cam,H=max(8.3,4.75/(w/h)),d0=H/2/Math.tan(PI/12);c.clearViewOffset();c.aspect=w/h;c.near=.05;c.far=70;c.position.set(0,lerp(1.15,.35,push),lerp(d0,-1.5,push));c.lookAt(0,lerp(1.2,.35,push),lerp(0,-8,push));c.updateProjectionMatrix()}},
-
-camera(){
-  const s=newSet('camera','#94122a',{r:2.35,pitch:.1,yaw:-.42,floor:-2.35}),g=s.spin;
-  const leather=mat('#4b2311',.62,0,{bumpMap:tex(grain,3,2),bumpScale:1.6}),dark=mat('#1b181c',.38,.3),knurl=mat('#201d22',.45,.4,{bumpMap:tex(ribs,70,1),bumpScale:4}),silverK=mat('#d5d6da',.3,1,{bumpMap:tex(ribs,44,1),bumpScale:4});
-  add(g,new RBox(3.3,1.35,.86,6,.2),leather);
-  add(g,new RBox(3.32,.42,.88,6,.14),steel,0,.76,0);add(g,new RBox(3.32,.2,.88,6,.09),steel,0,-.72,0);
-  // viewfinder hump
-  const h=new T.Shape();h.moveTo(-.66,0);h.lineTo(-.4,.46);h.lineTo(.4,.46);h.lineTo(.66,0);h.closePath();
-  add(g,new T.ExtrudeGeometry(h,{depth:.62,bevelSize:.06,bevelThickness:.06,bevelSegments:4}),steel,0,.93,-.3);
-  const label=paint(512,160,(c)=>{c.fillStyle='#4a0a20';c.font='700 118px "Playfair Display",Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillText(CONFIG.name,256,78,480)});
-  const lm=new T.MeshStandardMaterial({map:tex(label,1,1,true),transparent:true,roughness:.5});const lp=new T.Mesh(new T.PlaneGeometry(.8,.25),lm);lp.position.set(0,1.17,.385);g.add(lp);
-  add(g,new RBox(.42,.07,.4,3,.02),dark,0,1.48,0);
-  // dials and shutter
-  add(g,cyl(.27,.27,.2),silverK,1.12,1.06,0);add(g,cyl(.22,.22,.03),dark,1.12,1.17,0);
-  add(g,cyl(.24,.24,.16),silverK,-1.1,1.04,0);add(g,cyl(.1,.1,.2),steel,-1.1,1.12,0);
-  const btn=add(g,cyl(.1,.1,.13),mat('#f7b512',.3,.2),.72,1.05,.2);add(g,cyl(.16,.16,.08),steel,.72,1,.2);
-  add(g,new RBox(.4,.24,.05,3,.02),mat('#101018',.08,.1,{clearcoat:1}),-1.2,.72,.44);
-  for(const x of[-1.72,1.72])add(g,tor(.11,.028,24),steel,x,.62,0,0,PI/2);
-  // lens
-  const L=new T.Group();L.position.set(0,-.02,.42);g.add(L);const ring=(r1,r2,d,z,m)=>add(L,cyl(r2,r1,d,72),m,0,0,z+d/2,PI/2);
-  ring(.86,.84,.14,0,steel);ring(.78,.78,.2,.14,dark);ring(.83,.83,.34,.34,knurl);ring(.77,.77,.1,.68,steel);ring(.79,.79,.22,.78,knurl);
-  add(L,new T.CylinderGeometry(.76,.79,.24,72,1,true),mat('#141216',.35,.3,{side:T.DoubleSide}),0,0,1.1,PI/2);
-  add(L,tor(.765,.025),steel,0,0,1.22);
-  const face=paint(512,512,(c)=>{c.fillStyle='#0c0a0e';c.fillRect(0,0,512,512);c.fillStyle='#f3e6cf';c.font='600 25px "Anek Latin",sans-serif';const t='50mm   1:1.4   WEDDINGS   ';c.translate(256,256);for(let i=0;i<t.length*2;i++){c.save();c.rotate(i/(t.length*2)*PI*2);c.fillText(t[i%t.length],-6,-212);c.restore()}});
-  add(L,new T.RingGeometry(.5,.75,72),new T.MeshStandardMaterial({map:tex(face,1,1,true),roughness:.5}),0,0,1.04);
-  add(L,new T.CircleGeometry(.56,48),new T.MeshBasicMaterial({color:'#050308'}),0,0,1.005);
-  // seven aperture blades: each is a quad from the barrel to the opening
-  const ag=new T.BufferGeometry(),ap=new Float32Array(7*4*3),ac7=[],ai=[];for(let i=0;i<7;i++){const k=.35+.5*((i*3)%7)/7;for(let j=0;j<4;j++)ac7.push(k,k*.95,k*1.05);ai.push(i*4,i*4+1,i*4+2,i*4,i*4+2,i*4+3)}
-  ag.setAttribute('position',new T.BufferAttribute(ap,3));ag.setAttribute('color',new T.Float32BufferAttribute(ac7,3));ag.setIndex(ai);const am=new T.Mesh(ag,new T.MeshBasicMaterial({vertexColors:true,color:'#5a5264',side:T.DoubleSide}));am.frustumCulled=false;L.add(am);
-  const iris=o=>{const tw=.5+(1-o)*1.4;for(let i=0;i<7;i++){const A=i/7*PI*2,B=(i+1)/7*PI*2,q=lerp(.03,.44,o);ap.set([cos(A)*.56,sin(A)*.56,1.02,cos(B)*.56,sin(B)*.56,1.02,cos(B+tw)*q,sin(B+tw)*q,1.015,cos(A+tw)*q,sin(A+tw)*q,1.015],i*12)}ag.attributes.position.needsUpdate=true};
-  const glass=add(L,new T.SphereGeometry(.92,48,16,0,PI*2,0,.6),mat('#3a1440',.03,0,{transparent:true,opacity:.42,clearcoat:1,iridescence:1,iridescenceIOR:1.9,iridescenceThicknessRange:[180,420],envMapIntensity:2.2}),0,0,.26,PI/2);glass.castShadow=glass.receiveShadow=false;
-  add(L,tor(.51,.03),dark,0,0,1.04);
-  // garland
-  const l=[];const loop=[V(-1.2,1.12,-.25),V(-1.52,.98,.35),V(-1.38,.1,.72),V(-.95,-1.05,.82),V(0,-1.62,.9),V(.95,-1.05,.82),V(1.38,.1,.72),V(1.52,.98,.35),V(1.2,1.12,-.25),V(.7,.7,-.7),V(0,.45,-.78),V(-.7,.7,-.7)];strand(l,loop,.185,[O,O,Y,O,O,Y],true);
-  const gN=new T.Group(),gS=new T.Group();g.add(gN,gS);flowers(gN,l,flowerHi);
-  // South Indian style: thick jasmine with roses
-  const j=[];strand(j,loop,.15,[W,W,W,W,W,R],true);strand(j,loop.map(v=>v.clone().add(V(0,-.02,.13))),.1,[W],true);flowers(gS,j,flowerHi);
-  s.style=v=>{gN.visible=v!=='south';gS.visible=v==='south'};s.style(style());
-  const d=[];strand(d,[V(0,-1.8,.92),V(0,-2.12,.92)],.12,[W,R]);d.push([V(0,-1.72,1),.27,R]);flowers(g,d,flowerHi);
-  const light=new T.PointLight('#fff',0,12);light.position.set(0,1.6,2.4);g.add(light);
-  let fire=0;
-  s.tap=()=>{fire=1;flash()};
-  s.update=(t,dt)=>{fire=max(0,fire-dt*2);iris(clamp((calm?.8:.72+.26*sin(t*.7))-sin(fire*PI),0,1));btn.position.y=1.05-sin(fire*PI)*.06;light.intensity=fire*60;
-    g.position.y=calm?0:sin(t*.9)*.05;s.auto=(calm?0:sin(t*.45)*.16)+s.p*1.1}},
 
 urli(){
   const s=newSet('urli','#f0a90c',{r:2.5,pitch:.5,yaw:.2,floor:-1.02}),g=s.spin;
@@ -820,7 +777,6 @@ function thump(lo){const a=audio();if(!a)return;const t=a.currentTime,o=a.create
 function nadam(){const a=audio();if(!a)return;const f=a.createBiquadFilter(),g=a.createGain(),o=a.createOscillator();o.type='sawtooth';f.type='bandpass';f.frequency.value=1300;f.Q.value=.9;g.gain.value=0;const t=a.currentTime,n=[0,2,4,7,9,12,9,7];n.forEach((k,i)=>o.frequency.linearRampToValueAtTime(311*2**(k/12),t+i*.2+.04)||o.frequency.setValueAtTime(311*2**(k/12),t+i*.2+.17));g.gain.setTargetAtTime(.16,t,.03);g.gain.setTargetAtTime(0,t+1.6,.08);o.connect(f).connect(g).connect(a.destination);o.start(t);o.stop(t+2.1)}
 function gong(){const a=audio();if(!a)return;const t=a.currentTime;[[1,.3,3.6],[2.01,.22,2.8],[2.42,.16,2.2],[3.02,.12,1.6],[4.2,.08,1],[5.45,.05,.6]].forEach(([k,v,d])=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=392*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0003,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.1)});setTimeout(clink,420)}
 function clink(){const a=audio();if(!a)return;for(let i=0;i<9;i++){const t=a.currentTime+i*.055+rnd()*.03,o=a.createOscillator(),g=a.createGain();o.frequency.value=3200+rnd()*3600;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0004,t+.3);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.32)}}
-function flash(){const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
 
 /* ---------- view: put each scene behind its section ---------- */
 const views=[...document.querySelectorAll('.set')].map(el=>({el,pin:el.querySelector('.pin'),get name(){return el.id==='hero'?(style()==='north'?'mandap':'mandapam'):el.dataset.set}}));
@@ -883,11 +839,11 @@ if(gate.on){size();build.doors();scrollTo(0,0)}else size();
 build[style()==='north'?'mandap':'mandapam']();let run=true;const loop=ms=>{if(run)frame(ms);requestAnimationFrame(loop)};
 if(gate.on)document.documentElement.classList.add('live');if(!window.__still)requestAnimationFrame(loop);window.__frame=frame;window.__gate=gate;
 const rest=async()=>{while(gate.on&&gate.t>=0)await new Promise(r=>setTimeout(r,120));await tick()};
-for(const k of['mandapam','mandap','urli','bangles','nada','oonjal','dhol','drone','camera','album','doors']){await rest();if(!sets[k])build[k]()}
+for(const k of['mandapam','mandap','urli','bangles','nada','oonjal','dhol','drone','album','doors']){await rest();if(!sets[k])build[k]()}
 await tick();
-const takes=[['mandapam',{yaw:.6,zoom:.95,pitch:-.02,look:.3},'Muhurtham, wide',0,'south'],['oonjal',{yaw:.15,zoom:.62,pitch:-.02,look:-.35},'Oonjal, on the swing',0,'south'],['mandapam',{yaw:.42,zoom:.3,pitch:.0,look:-.95},'Muhurtham, the couple',0,'south'],['nada',{yaw:.35,zoom:.74,pitch:.1},'Nadaswaram and thavil',0,'south'],['mandap',{yaw:.5,zoom:.95,pitch:-.05,look:.3},'Pheras, wide',0,'north'],['bangles',{yaw:.35,zoom:.5,pitch:.1,look:.45},'Mehendi, bangles up close'],['urli',{yaw:.3,zoom:.62,pitch:.55,look:.1},'Haldi, from above'],['mandap',{yaw:.1,zoom:.36,pitch:-.05,look:-1.0},'Pheras, the couple',.12,'north'],['dhol',{yaw:.5,zoom:.72,pitch:.05},'Sangeet, the dhol',0,'north'],['camera',{yaw:.95,zoom:.7,pitch:.12},'Camera and garland'],['drone',{yaw:-.2,zoom:.85,pitch:.5},'Petal drop'],['urli',{yaw:1,zoom:.42,pitch:-.12,look:.2},'Haldi, marigolds']];
+const takes=[['mandapam',{yaw:.6,zoom:.95,pitch:-.02,look:.3},'Muhurtham, wide',0,'south'],['oonjal',{yaw:.15,zoom:.62,pitch:-.02,look:-.35},'Oonjal, on the swing',0,'south'],['mandapam',{yaw:.42,zoom:.3,pitch:.0,look:-.95},'Muhurtham, the couple',0,'south'],['nada',{yaw:.35,zoom:.74,pitch:.1},'Nadaswaram and thavil',0,'south'],['mandap',{yaw:.5,zoom:.95,pitch:-.05,look:.3},'Pheras, wide',0,'north'],['bangles',{yaw:.35,zoom:.5,pitch:.1,look:.45},'Mehendi, bangles up close'],['urli',{yaw:.3,zoom:.62,pitch:.55,look:.1},'Haldi, from above'],['mandap',{yaw:.1,zoom:.36,pitch:-.05,look:-1.0},'Pheras, the couple',.12,'north'],['dhol',{yaw:.5,zoom:.72,pitch:.05},'Sangeet, the dhol',0,'north'],['drone',{yaw:-.2,zoom:.85,pitch:.5},'Petal drop'],['urli',{yaw:1,zoom:.42,pitch:-.12,look:.2},'Haldi, marigolds']];
 for(const[n,o,cap,p,st]of takes){const s=sets[n];s.p=p??0;s.update(1.2,0);s.spin.rotation.y=0;stills.push({c:shoot(s,o),cap,st});await rest()}
-hang();addEventListener('stylechange',()=>{sets.camera.style(style());hang()});
+hang();addEventListener('stylechange',()=>{hang()});
 if(CONFIG.photos.length){await Promise.all(CONFIG.photos.map(async({src,alt})=>{const c=new Image();c.src=src;c.alt=alt;try{await c.decode();real.push({c,cap:alt})}catch{}}));if(real.length){$('framesNote').textContent='Photos from recent weddings.';hang()}}
 window.__ready=1;
 }
