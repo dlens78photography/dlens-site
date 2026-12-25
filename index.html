@@ -8,7 +8,7 @@
 <meta property="og:title" content="DLens Photography &amp; Videography, Bengaluru"><meta property="og:description" content="Wedding photography and films in Bengaluru, covering South and North Indian weddings across Karnataka.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://dlensphotography.in/"><meta property="og:image" content="https://dlensphotography.in/assets/share.jpg">
 <link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png"><meta name="theme-color" content="#24110a">
-<!-- DLens site v1.0.9. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
+<!-- DLens site v1.0.10. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
 <style>
@@ -21,7 +21,7 @@ h1{font-size:clamp(39px,4.6vw,76px)}h2{font-size:clamp(36px,4.4vw,68px)}
 p{margin:0;max-width:32em;text-wrap:pretty}a{color:inherit}[hidden]{display:none!important}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:4px 26px 0;border:0;border-radius:6px;background:var(--haldi);color:var(--maroon);font:600 18px "Anek Latin",sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{background:#f3cc78}.btn.line{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}.btn.line:hover{background:#ffffff22}
+.btn:hover{background:#f3cc78}.btn.ink{background:var(--maroon);color:var(--cream)}.btn.ink:hover{background:#4a2412}.btn.line{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}.btn.line:hover{background:#ffffff22}
 #gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:block}
 .set{position:relative;height:175vh;color:var(--c,var(--cream));background:var(--b)}
 .gl .set{background:none}
@@ -210,11 +210,11 @@ html:not(.gl):not(.gating) .nav{position:absolute}
   <dialog id="view" aria-label="Photo"><img id="big" alt=""><div><p id="cap"></p><button class="btn line" id="vprev" aria-label="Previous photo">←</button><button class="btn line" id="vnext" aria-label="Next photo">→</button><button class="btn" id="vclose">Close</button></div></dialog>
 </section>
 
-<section class="set flip" id="album" data-set="album" style="--b:var(--blush);--c:var(--maroon);height:240vh">
+<section class="set flip" id="album" data-set="album" style="--b:var(--blush);--c:var(--maroon);height:130vh">
   <div class="pin"><div class="copy">
     <h2>Album</h2>
     <p>You choose the photos and approve every page before we print. This one is filled with the photos above.</p>
-    <p class="tip">Scroll to turn the pages.</p>
+    <div class="row"><button class="btn ink" id="aprev">Previous page</button><button class="btn ink" id="anext">Next page</button></div>
   </div></div>
 </section>
 
@@ -286,7 +286,7 @@ footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:s
   <img src="assets/logo.webp" alt="DLens logo" width="150">
   <div class="who"><div class="big">Your Story. Our Lens.</div><p><span data-brand>DLens</span> Photography &amp; Videography</p></div>
   <div class="links"><a href="https://instagram.com/dlens6photography">Instagram @dlens6photography</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Church+Street+Opposite+High+Gates+Hotel+Bengaluru+560001">Church Street, Opposite to High Gates Hotel, Bengaluru 560001</a><button id="again">Open the temple doors again</button></div>
-  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.9</p>
+  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.10</p>
 </footer>
 
 <style>
@@ -812,7 +812,11 @@ album(){
   const l=[];for(let i=0;i<7;i++)l.push([V(2.4+rnd()*.25,-.16,-1.2+i*.34),.17,[O,Y,PK][i%3],V(rnd()-.5,1,rnd()-.5)]);flowers(g,l,flowerHi);
   s.fill=()=>{const pics=allPics();if(!pics.length)return;s.pages.forEach((p,i)=>{const x=p.c.getContext('2d');x.fillStyle='#fffaf2';x.fillRect(0,0,400,512);const a=pics[i%pics.length],full=i%3===1;const put=(im,X,Y,W,H)=>{if(!im)return;const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,k=max(W/iw,H/ih);x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.drawImage(im,X+(W-iw*k)/2,Y+(H-ih*k)/2,iw*k,ih*k);x.restore()};
     if(full)put(a,0,0,400,512);else if(i%3===2){put(a,34,34,332,212);put(pics[(i+3)%pics.length],34,262,332,216)}else put(a,46,56,308,392);p.t.needsUpdate=true})};
-  s.update=(t)=>{leaves.forEach(L=>bend(L,ease(clamp(s.p*5.2-.35-L.i*1.1,0,1))));s.auto=(calm?0:sin(t*.3)*.05)+(s.p-.5)*.3}}
+  // open = how many leaves are turned. Pages turn on their own until the visitor uses a button or taps the album.
+  const last=leaves.length;let open=0,pos=0,wait=2,own=!calm;
+  s.turn=d=>{own=false;open=(open+d+last+1)%(last+1)};s.tap=()=>s.turn(1);
+  s.update=(t,dt)=>{if(own&&(wait-=dt)<0){wait=3.4;open=(open+1)%(last+1)}
+    const d=open-pos,v=dt*(abs(d)>1.2?3.2:1.15);pos=calm?open:abs(d)<=v?open:pos+Math.sign(d)*v;leaves.forEach(L=>bend(L,ease(clamp(pos-L.i,0,1))));s.auto=(calm?0:sin(t*.3)*.05)+(s.p-.5)*.3}}
 };
 
 /* ---------- sound (only after a tap) ---------- */
@@ -838,6 +842,7 @@ function drawGate(t,dt){if(gate.t>=0)gate.t+=dt;const s=sets.doors,open=span(.75
 function enter(){if(!gate.on)return;const c=document.documentElement.classList;c.remove('gating','live','opening');c.add('entered');setTimeout(()=>c.remove('entered'),1200);try{localStorage.setItem('dlens-doors','1')}catch{}$('gate').blur?.()}
 function strike(){if(!gate.on||gate.t>=0||!sets.doors)return;gong();if(calm){enter();return}gate.t=0;document.documentElement.classList.add('opening')}
 $('gate').onclick=e=>{if(e.target.closest('#skip'))enter();else strike()};addEventListener('keydown',e=>{if(gate.on&&e.key==='Escape')enter()});
+$('anext').onclick=()=>sets.album?.turn(1);$('aprev').onclick=()=>sets.album?.turn(-1);
 $('again').onclick=()=>{scrollTo({top:0,behavior:'instant'});gate.t=-1;document.documentElement.classList.add('gating','live');$('ring').focus()};
 const TALL={bangles:1.05,nada:1.12,drone:1.25,album:1.35,urli:1.2,dhol:1.05};
 let current=null;
