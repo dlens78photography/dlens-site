@@ -8,7 +8,7 @@
 <meta property="og:title" content="DLens Photography &amp; Videography, Bengaluru"><meta property="og:description" content="Wedding photography and films in Bengaluru, covering South and North Indian weddings across Karnataka.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://dlensphotography.in/"><meta property="og:image" content="https://dlensphotography.in/assets/share.jpg">
 <link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png"><meta name="theme-color" content="#24110a">
-<!-- DLens site v1.0.8. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
+<!-- DLens site v1.0.9. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
 <style>
@@ -74,19 +74,20 @@ setTimeout(()=>open('They took longer than 20 seconds to load.'),20000)}</script
 <style>
 .nav{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:30px;padding:14px clamp(20px,5vw,80px);color:#fff;transition:color .3s;pointer-events:none}
 .nav>*{pointer-events:auto}
-.logo{font:700 30px/1 "Playfair Display",serif;text-decoration:none;margin-right:auto;padding:8px 0}
+.logo{font:700 30px/1 "Playfair Display",serif;text-decoration:none;margin-right:auto;padding:4px 0;display:flex;align-items:center;gap:12px}
+.logo img{display:block;width:62px;height:50px;object-fit:contain;padding:5px 6px;border-radius:6px;background:#160a06}
 .nav nav{display:flex;gap:28px}.nav nav a{text-decoration:none;font-weight:600;padding:12px 0}.nav nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .nav .cta.dark{background:var(--maroon);color:#fff}
 .nav .btn{min-height:44px;font-size:17px;padding-inline:20px}
 html:not(.gl):not(.gating) .nav{position:absolute}
 #menu{display:none}
-@media(max-width:800px){.nav{gap:8px;padding-block:10px}.logo{font-size:26px}
+@media(max-width:800px){.nav{gap:8px;padding-block:10px}.logo{font-size:26px;gap:10px}.logo img{width:54px;height:44px}
  #menu{display:inline-flex}.nav .cta{display:none}
  .nav nav{display:none;position:fixed;inset:0;background:var(--rani);color:#fff;flex-direction:column;justify-content:center;gap:10px;padding:20px;z-index:-1}
  .nav nav a{font:600 40px/1.15 "Playfair Display",serif}.open nav{display:flex}.nav.open{color:#fff!important}}
 </style>
 <header class="nav" id="nav">
-  <a class="logo" href="#top" data-brand>DLens</a>
+  <a class="logo" href="#top"><img src="assets/logo.webp" alt="" width="58" height="46"><span data-brand>DLens</span></a>
   <nav aria-label="Main"><a href="#events">Events</a><a href="#films">Films</a><a href="#frames">Photos</a><a href="#album">Album</a><a href="#more">Other shoots</a><a href="#enquire">Enquire</a></nav>
   <a class="btn cta" href="#enquire">Check your date</a>
   <button class="btn line" id="menu" aria-expanded="false">Menu</button>
@@ -285,7 +286,7 @@ footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:s
   <img src="assets/logo.webp" alt="DLens logo" width="150">
   <div class="who"><div class="big">Your Story. Our Lens.</div><p><span data-brand>DLens</span> Photography &amp; Videography</p></div>
   <div class="links"><a href="https://instagram.com/dlens6photography">Instagram @dlens6photography</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Church+Street+Opposite+High+Gates+Hotel+Bengaluru+560001">Church Street, Opposite to High Gates Hotel, Bengaluru 560001</a><button id="again">Open the temple doors again</button></div>
-  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.8</p>
+  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.9</p>
 </footer>
 
 <style>
@@ -303,7 +304,7 @@ footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:s
 @media(max-width:800px) and (max-height:700px){.copy{gap:10px!important}.films dl div{padding-top:5px!important}.films dl{gap:5px!important}.copy h2,.copy h2.long{font-size:clamp(38px,11.5vw,46px)}}
 @media(max-width:380px){.btn{padding-inline:16px;font-size:17px}.hero .chips{gap:6px}.hero .chips span{padding-inline:11px!important}}
 .nav a{white-space:nowrap}
-@media(min-width:801px) and (max-width:1060px){.nav{gap:18px}.nav nav{gap:18px;font-size:16px}.nav .cta{display:none}}
+@media(min-width:801px) and (max-width:1060px){.logo img{width:50px;height:40px}.nav{gap:18px}.nav nav{gap:18px;font-size:16px}.nav .cta{display:none}}
 /* phones held sideways and short windows */
 @media(min-width:801px) and (max-height:620px){
  .copy,.flip .copy{padding-top:62px;padding-bottom:14px;gap:10px}
