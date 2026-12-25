@@ -8,7 +8,7 @@
 <meta property="og:title" content="DLens Photography &amp; Videography, Bengaluru"><meta property="og:description" content="Wedding photography and films in Bengaluru, covering South and North Indian weddings across Karnataka.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://dlensphotography.in/"><meta property="og:image" content="https://dlensphotography.in/assets/share.jpg">
 <link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png"><meta name="theme-color" content="#24110a">
-<!-- DLens site v1.0.7. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
+<!-- DLens site v1.0.8. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
 <style>
@@ -285,7 +285,7 @@ footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:s
   <img src="assets/logo.webp" alt="DLens logo" width="150">
   <div class="who"><div class="big">Your Story. Our Lens.</div><p><span data-brand>DLens</span> Photography &amp; Videography</p></div>
   <div class="links"><a href="https://instagram.com/dlens6photography">Instagram @dlens6photography</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Church+Street+Opposite+High+Gates+Hotel+Bengaluru+560001">Church Street, Opposite to High Gates Hotel, Bengaluru 560001</a><button id="again">Open the temple doors again</button></div>
-  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.7</p>
+  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.8</p>
 </footer>
 
 <style>
@@ -809,7 +809,7 @@ album(){
     const f=new T.Mesh(geo,pm(s.pages[1+i*2],T.FrontSide)),b=new T.Mesh(geo2,pm(s.pages[2+i*2],T.BackSide));f.castShadow=f.receiveShadow=b.receiveShadow=true;g.add(f,b);return{f,b,i}});
   const bend=(L,k)=>{const a0=k*PI,curl=sin(k*PI)*1.1,lift=.004*(k<.5?4-L.i:L.i+1)-(k<.5?.03:.068);for(const m of[L.f,L.b]){const p=m.geometry.attributes.position;let x=0,y=0;for(let c=0;c<=24;c++){if(c){const a=a0-curl*(1-c/24)*.9+curl*.25;x+=cos(clamp(a,0,PI))*Wd/24;y+=sin(clamp(a,0,PI))*Wd/24}for(let r=0;r<2;r++){p.setXYZ(r*25+c,x,y+lift,r?Hd/2:-Hd/2)}}p.needsUpdate=true;m.geometry.computeVertexNormals()}};
   const l=[];for(let i=0;i<7;i++)l.push([V(2.4+rnd()*.25,-.16,-1.2+i*.34),.17,[O,Y,PK][i%3],V(rnd()-.5,1,rnd()-.5)]);flowers(g,l,flowerHi);
-  s.fill=()=>{const pics=allPics();if(!pics.length)return;s.pages.forEach((p,i)=>{const x=p.c.getContext('2d');x.fillStyle='#fffaf2';x.fillRect(0,0,400,512);const a=pics[i%pics.length],full=i%3===1;const put=(im,X,Y,W,H)=>{const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,k=max(W/iw,H/ih);x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.drawImage(im,X+(W-iw*k)/2,Y+(H-ih*k)/2,iw*k,ih*k);x.restore()};
+  s.fill=()=>{const pics=allPics();if(!pics.length)return;s.pages.forEach((p,i)=>{const x=p.c.getContext('2d');x.fillStyle='#fffaf2';x.fillRect(0,0,400,512);const a=pics[i%pics.length],full=i%3===1;const put=(im,X,Y,W,H)=>{if(!im)return;const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,k=max(W/iw,H/ih);x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.drawImage(im,X+(W-iw*k)/2,Y+(H-ih*k)/2,iw*k,ih*k);x.restore()};
     if(full)put(a,0,0,400,512);else if(i%3===2){put(a,34,34,332,212);put(pics[(i+3)%pics.length],34,262,332,216)}else put(a,46,56,308,392);p.t.needsUpdate=true})};
   s.update=(t)=>{leaves.forEach(L=>bend(L,ease(clamp(s.p*5.2-.35-L.i*1.1,0,1))));s.auto=(calm?0:sin(t*.3)*.05)+(s.p-.5)*.3}}
 };
@@ -866,7 +866,9 @@ function ui(){const mid=document.elementsFromPoint(innerWidth/2,30).find(e=>e.cl
 }
 
 /* ---------- album photos ---------- */
-const album=[];const allPics=()=>album;
+const album=Array(CONFIG.album.length).fill(null);const allPics=()=>album;
+let albumWait=0;const albumDraw=()=>{if(!albumWait)albumWait=setTimeout(()=>{albumWait=0;sets.album?.fill()},120)};
+const albumLoad=()=>CONFIG.album.forEach(async(n,i)=>{const im=new Image();im.fetchPriority='low';im.src=`photos/small/${n}.jpg`;try{await im.decode();album[i]=im;albumDraw()}catch{}});
 
 /* ---------- drag and tap ---------- */
 for(const v of views){let sx,sy,d0,t0,mv,id=null;
@@ -880,11 +882,10 @@ await Promise.race([Promise.all([document.fonts.load('700 40px "Playfair Display
 if(gate.on){size();build.doors();scrollTo(0,0)}else size();
 build[style()==='north'?'mandap':'mandapam']();let run=true;const loop=ms=>{if(run)frame(ms);requestAnimationFrame(loop)};
 if(gate.on)document.documentElement.classList.add('live');if(!window.__still)requestAnimationFrame(loop);window.__frame=frame;window.__gate=gate;
+albumLoad();
 const rest=async()=>{while(gate.on&&gate.t>=0)await new Promise(r=>setTimeout(r,120));await tick()};
-for(const k of['mandapam','mandap','urli','bangles','nada','oonjal','dhol','drone','album','doors']){await rest();if(!sets[k])build[k]()}
+for(const k of['mandapam','mandap','urli','bangles','nada','oonjal','dhol','drone','album','doors']){await rest();if(!sets[k]){build[k]();if(k==='album')sets.album.fill()}}
 await tick();
-for(const n of CONFIG.album){const im=new Image();im.src=`photos/small/${n}.jpg`;try{await im.decode();album.push(im)}catch{}}
-sets.album.fill();
 window.__ready=1;
 }
 </script>
