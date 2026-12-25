@@ -237,3 +237,35 @@ dialog{max-height:calc(100dvh - 24px);scroll-padding:16px 0 96px}
 dialog .add-form{padding-bottom:0}
 dialog .add-form>.row{position:sticky;bottom:0;z-index:2;margin:0 -20px;padding:12px 20px 14px;background:var(--panel);border-top:1px solid var(--line)}
 dialog .add-form>.err:not(:empty){position:sticky;bottom:71px;z-index:2;margin:0 -20px;padding:10px 20px;background:var(--panel)}
+
+/* CRM version 1.0.2: on a computer, forms are wider and shorter so they fit without scrolling */
+dialog{scrollbar-width:thin;scrollbar-color:#6b5a33 transparent}
+dialog .add-form>.hint:empty{display:none}
+@media(min-width:700px){
+  dialog:not(.wide){width:min(860px,calc(100vw - 32px));max-width:none}
+  dialog:not(.wide) .add-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 12px;padding-top:14px;align-items:start}
+  dialog:not(.wide) .add-form>:is(h2,.hint,fieldset,.err,.row,.clash,.check){grid-column:1/-1}
+  dialog:not(.wide) .add-form .two{display:contents}
+  dialog:not(.wide) .add-form label:has(textarea){grid-column:1/-1}
+  dialog:not(.wide) .add-form label{gap:3px}
+  dialog:not(.wide) .add-form :is(input:not([type=checkbox]),select){min-height:38px;height:38px;padding:6px 11px}
+  dialog:not(.wide) .add-form textarea{min-height:52px;height:52px;padding:7px 11px}
+  dialog:not(.wide) .first-ev:not(.items-box){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}
+  dialog:not(.wide) .first-ev{padding:4px 12px 10px}
+  dialog:not(.wide) .first-ev>.clash{grid-column:1/-1}
+  dialog:not(.wide) .items-box{gap:4px}
+  #ditems{display:flex;flex-direction:column;gap:6px}
+  #ddlg .dtotal{align-self:end;line-height:38px;font-size:17px}
+  #bform .first-ev>label:last-of-type{grid-column:span 2}
+  #gform>label:not(.check):first-of-type{grid-column:1/-1}
+  dialog .add-form>.row{padding:9px 20px 10px}
+  dialog .add-form>.err:not(:empty){bottom:63px}
+  dialog.wide .kgrid{max-height:max(140px,calc(100dvh - 400px))}
+}
+@media(min-width:700px){dialog:not(.wide) .add-form .check{gap:10px}#gfolder-hint{margin-top:-2px}}
+@media(min-width:700px) and (max-height:560px){
+  dialog:not(.wide) .add-form{gap:5px 12px;padding-top:9px}
+  dialog:not(.wide) .add-form textarea{min-height:38px;height:38px}
+  dialog .add-form>.row{padding:5px 20px 6px}
+  dialog .add-form>.err:not(:empty){bottom:55px}
+}
