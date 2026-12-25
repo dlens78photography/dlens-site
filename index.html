@@ -8,7 +8,7 @@
 <meta property="og:title" content="DLens Photography &amp; Videography, Bengaluru"><meta property="og:description" content="Wedding photography and films in Bengaluru, covering South and North Indian weddings across Karnataka.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://dlensphotography.in/"><meta property="og:image" content="https://dlensphotography.in/assets/share.jpg">
 <link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png"><meta name="theme-color" content="#24110a">
-<!-- DLens site v1.0.3. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
+<!-- DLens site v1.0.4. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
 <style>
@@ -96,7 +96,7 @@ setTimeout(()=>open('They took longer than 20 seconds to load.'),20000)}</script
 .hero .pin{display:grid;align-items:center}.hero .copy{grid-area:1/1;transition:opacity .35s .24s,visibility 0s .24s}
 .hero .late .one,.hero .pin:not(.late) .two{transition:opacity .2s,visibility 0s .2s}
 .hero .two{opacity:0;visibility:hidden}.hero .late .one{opacity:0;visibility:hidden}.hero .late .two{opacity:1;visibility:visible}
-@media(max-width:800px){.hero .pin{align-items:end}.hero .copy.two{padding-bottom:104px}}
+@media(max-width:800px){.hero .pin{align-items:end}.hero .copy.two{padding-bottom:96px}}
 </style>
 <section class="set hero" id="hero" data-set="mandapam" style="--b:var(--teak);height:320vh">
   <div class="pin"><div class="copy one">
@@ -196,7 +196,7 @@ setTimeout(()=>open('They took longer than 20 seconds to load.'),20000)}</script
 </style>
 <section class="frames" id="frames">
   <div class="top"><div><h2>Frames</h2>
-    <p id="framesNote">These are samples taken inside the 3D scenes on this page. Real wedding photos will replace them. Press the round shutter button on any scene and your photo is added here.</p></div>
+    <p id="framesNote">These are samples taken inside the 3D scenes on this page. Real wedding photos will replace them.</p></div>
     <div class="arrows"><button class="btn" id="prev" aria-label="Previous frames">←</button><button class="btn" id="next" aria-label="Next frames">→</button></div></div>
   <div id="strip" tabindex="0" role="region" aria-label="Photo frames"></div>
 </section>
@@ -204,7 +204,7 @@ setTimeout(()=>open('They took longer than 20 seconds to load.'),20000)}</script
 <section class="set flip" id="album" data-set="album" style="--b:var(--blush);--c:var(--maroon);height:240vh">
   <div class="pin"><div class="copy">
     <h2>Album</h2>
-    <p>You choose the photos and approve every page before we print. This one is filled with the frames above, including any you took.</p>
+    <p>You choose the photos and approve every page before we print. This one is filled with the frames above.</p>
     <p class="tip">Scroll to turn the pages.</p>
   </div></div>
 </section>
@@ -250,6 +250,7 @@ footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:s
 <section class="enq" id="enquire">
   <div class="side"><h2>Check your date</h2>
     <p>Send us the date, the place and the events you want covered. We’ll reply with our availability and a quote.</p>
+    <p>You can also <a id="waSide" href="https://wa.me/919916662380">WhatsApp us on 99166 62380</a>.</p>
     <p id="contact"></p>
     <p>Church Street, Opposite to High Gates Hotel, Bengaluru 560001</p></div>
   <form id="form" novalidate>
@@ -271,24 +272,18 @@ footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:s
   <img src="assets/logo.webp" alt="DLens logo" width="150">
   <div class="who"><div class="big">Your Story. Our Lens.</div><p><span data-brand>DLens</span> Photography &amp; Videography</p></div>
   <div class="links"><a href="https://instagram.com/dlens6photography">Instagram @dlens6photography</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Church+Street+Opposite+High+Gates+Hotel+Bengaluru+560001">Church Street, Opposite to High Gates Hotel, Bengaluru 560001</a><button id="again">Open the temple doors again</button></div>
-  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.3</p>
+  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.4</p>
 </footer>
 
 <style>
-#snap{position:fixed;z-index:6;right:clamp(16px,3vw,40px);bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;border:0;background:none;color:#fff;font:600 17px "Anek Latin",sans-serif;cursor:pointer;padding:0;transition:opacity .25s,color .3s}
-#snap i{width:66px;height:66px;border-radius:50%;background:#fff;border:5px solid var(--maroon);box-shadow:0 0 0 4px #fff;transition:transform .12s}
-#snap:active i{transform:scale(.86)}#snap.off{opacity:0;pointer-events:none;visibility:hidden}
-#print{position:fixed;z-index:6;right:clamp(16px,3vw,40px);bottom:108px;width:170px;background:#fff;color:var(--maroon);padding:9px 9px 6px;font-weight:600;font-size:15px;transform:rotate(4deg);box-shadow:0 14px 30px #0005;display:none}
-#print.on{display:block;animation:drop .45s cubic-bezier(.2,1.4,.4,1)}
-#nav.open~#snap{display:none}
-#print canvas{width:100%;display:block;margin-bottom:5px}
-@keyframes drop{from{transform:translateY(90px) rotate(-8deg) scale(.4)}}
+#chat{position:fixed;z-index:6;right:clamp(14px,3vw,40px);bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:54px;padding:0 22px 0 18px;border-radius:6px;background:#17683c;color:#fff;font-weight:600;font-size:18px;text-decoration:none;box-shadow:0 6px 20px #0006;transition:opacity .25s,visibility .25s}
+#chat:hover{background:#1c7a47}#chat svg{width:26px;height:26px;flex:none}#chat.off,#nav.open~#chat{opacity:0;visibility:hidden}
 #flash{position:fixed;inset:0;background:#fff;z-index:9;pointer-events:none;opacity:0}
 #flash.on{animation:fl .5s}@keyframes fl{0%{opacity:.95}100%{opacity:0}}
-@media(max-width:800px){#snap span{display:none}#snap i{width:58px;height:58px}}
+@media(max-width:800px){#chat{min-height:50px;font-size:17px;padding:0 18px 0 15px}}
 </style>
-<button id="snap" class="off" aria-label="Take a photo of this scene"><span>Take a photo</span><i></i></button>
-<div id="print" role="status"></div><div id="flash"></div>
+<a id="chat" class="off" href="https://wa.me/919916662380"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>WhatsApp us</a>
+<div id="flash"></div>
 
 <style>
 /* phones */
@@ -313,7 +308,7 @@ footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:s
 /* ---------- CONFIG: change these to your studio's details ---------- */
 const CONFIG = {
   name: 'DLens',
-  whatsapp: '',          // country code + number, digits only, e.g. 919800000000
+  whatsapp: '919916662380',          // country code + number, digits only, e.g. 919800000000
   email: 'capture@dlensphotography.in',
   // Add real photos here and they replace the sample frames and fill the album:
   // {src:'photos/haldi-01.jpg', alt:'Haldi in the courtyard'}
@@ -335,7 +330,8 @@ let st='south';try{st=localStorage.getItem('wedding-style')||st}catch{}if(!CONFI
 $('st-'+st).checked=true;setStyle(st);$('style').onchange=e=>setStyle(e.target.value);
 $('others').innerHTML=CONFIG.others.map(chip('ot',[])).join('');
 $('wants').innerHTML=CONFIG.wants.map(chip('wt',['Photos','Films'])).join('');
-$('contact').textContent=CONFIG.email?'Or write to '+CONFIG.email:'';
+const waLink=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+$('contact').textContent=CONFIG.email?'Or write to '+CONFIG.email:'';$('chat').href=$('waSide').href=waLink(`Hi ${CONFIG.name}, I’d like to ask about a shoot.`);
 $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o);$('menu').textContent=o?'Close':'Menu'};
 document.querySelectorAll('#nav nav a').forEach(a=>a.addEventListener('click',()=>{if($('nav').classList.contains('open'))$('menu').click()}));
 const picked=id=>[...$(id).querySelectorAll('input:checked')].map(e=>e.value).join(', ');
@@ -357,10 +353,13 @@ $('form').onsubmit=async e=>{e.preventDefault();
     throw 0}
   catch{ // the CRM could not be reached: give the visitor their message to send another way
     const m=[`Hi ${CONFIG.name}, this is ${name}.`,lead.event_date&&`Date: ${new Date(lead.event_date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}`,lead.venue&&`Place: ${lead.venue}`,details,`Reach me on ${phone}`].filter(Boolean).join('\n');
-    say('Your enquiry couldn’t be sent from here. Please email it to us instead.');$('msg').textContent=m;$('out').hidden=false;$('mail').hidden=!CONFIG.email;
+    say('Your enquiry couldn’t be sent from here. Please WhatsApp or email it to us instead.');$('wa').hidden=false;$('wa').href=waLink(m);$('msg').textContent=m;$('out').hidden=false;$('mail').hidden=!CONFIG.email;
     $('mail').href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Enquiry from '+name)}&body=${encodeURIComponent(m)}`;$('outNote').textContent=`Email: ${CONFIG.email}`}
   finally{$('send').disabled=false}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('msg'));$('copy').textContent='Selected, press Ctrl+C'}setTimeout(()=>$('copy').textContent='Copy message',2200)};
+// WhatsApp button: out of the way of the first buttons on phones, and of the enquiry form
+const chat=()=>$('chat').classList.toggle('off',(innerWidth<=800&&scrollY<innerHeight*.5)||$('enquire').getBoundingClientRect().top<innerHeight*.6);
+addEventListener('scroll',chat,{passive:true});addEventListener('resize',chat);addEventListener('load',chat);chat();
 const step=d=>$('strip').scrollBy({left:d*$('strip').clientWidth*.7,behavior:'smooth'});
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('strip').onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}};
@@ -847,15 +846,12 @@ function frame(ms){
 }
 let navFor='';
 function ui(){const mid=document.elementsFromPoint(innerWidth/2,30).find(e=>e.closest('section,footer'))?.closest('section,footer');const c=mid?getComputedStyle(mid).color:'#fff',k=c+(mid?.id||mid?.className);if(k!==navFor){navFor=k;$('nav').style.color=c;$('nav').style.background=!mid||mid.classList.contains('set')?'':getComputedStyle(mid).backgroundColor;document.querySelector('.cta').classList.toggle('dark',mid?.id==='events'||mid?.id==='album')}
-  const s=current&&sets[current.name],on=s&&!gate.on&&!(current.el.id==='hero'&&innerWidth<=800&&current.p<.2)&&current.pin.getBoundingClientRect().top<innerHeight*.5&&current.pin.getBoundingClientRect().bottom>innerHeight*.5;$('snap').classList.toggle('off',!on);if(on)$('snap').style.color=getComputedStyle(current.el).color}
+}
 
-/* ---------- taking photos ---------- */
-const stills=[],mine=[],real=[];const samples=()=>real.length?real:stills.filter(x=>!x.st||style()==='both'||x.st===style());const allPics=()=>[...mine,...samples()].map(x=>x.c);
+/* ---------- sample frames ---------- */
+const stills=[],real=[];const samples=()=>real.length?real:stills.filter(x=>!x.st||style()==='both'||x.st===style());const allPics=()=>samples().map(x=>x.c);
 function shoot(s,o){size();const w=min(480,W0*dpr|0,H0*dpr*.8|0),h=w*1.25|0;aim(s,w/dpr,h/dpr,w/dpr,h/dpr,w/dpr/2,h/dpr/2,o);draw(s,0,0,w/dpr,h/dpr);const c=paint(480,600,x=>x.drawImage(gl.domElement,0,gl.domElement.height-h,w,h,0,0,480,600));return c}
-function hang(){const box=$('strip');box.replaceChildren(...[...mine,...samples()].map(({c,cap})=>{const f=document.createElement('figure');if(c instanceof HTMLCanvasElement){c.setAttribute('role','img');c.setAttribute('aria-label',cap)}const k=document.createElement('figcaption');k.textContent=cap;f.append(c,k);return f}));sets.album?.fill()}
-const names={camera:'the camera',urli:'the haldi urli',bangles:'mehendi bangles',dhol:'the sangeet dhol',mandap:'the pheras',nada:'nadaswaram and thavil',oonjal:'the oonjal',mandapam:'the muhurtham',drone:'the drone',album:'the album'};
-let hide;$('snap').onclick=()=>{const s=current&&sets[current.name];if(!s)return;const c=shoot(s,{zoom:s.zoom*.86});mine.unshift({c,cap:'Yours: '+names[s.name]});if(mine.length>12)mine.pop();hang();flash();
-  const th=paint(320,400,x=>x.drawImage(c,0,0,320,400)),p=$('print');p.replaceChildren(th,'Added to Frames');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');clearTimeout(hide);hide=setTimeout(()=>p.classList.remove('on'),2400)};
+function hang(){const box=$('strip');box.replaceChildren(...samples().map(({c,cap})=>{const f=document.createElement('figure');if(c instanceof HTMLCanvasElement){c.setAttribute('role','img');c.setAttribute('aria-label',cap)}const k=document.createElement('figcaption');k.textContent=cap;f.append(c,k);return f}));sets.album?.fill()}
 
 /* ---------- drag and tap ---------- */
 for(const v of views){let sx,sy,d0,t0,mv,id=null;
