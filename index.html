@@ -8,7 +8,7 @@
 <meta property="og:title" content="DLens Photography &amp; Videography, Bengaluru"><meta property="og:description" content="Wedding photography and films in Bengaluru, covering South and North Indian weddings across Karnataka.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://dlensphotography.in/"><meta property="og:image" content="https://dlensphotography.in/assets/share.jpg">
 <link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png"><meta name="theme-color" content="#24110a">
-<!-- DLens site v1.0.10. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
+<!-- DLens site v1.0.13. Brand details, photos and contact numbers are in CONFIG, near the end of this file. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
 <style>
@@ -245,6 +245,7 @@ form .w{grid-column:1/-1}form{scroll-margin-top:84px}#hint{font-weight:600;color
 label{font-weight:600;display:grid;gap:6px}
 input:not([type=checkbox]),textarea{font:500 18px "Anek Latin",sans-serif;color:var(--maroon);background:#fff;border:0;border-radius:6px;padding:13px 14px 11px;width:100%;min-height:52px}
 fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+#others{display:grid;gap:22px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:block;position:relative;cursor:pointer}
 .chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -268,12 +269,14 @@ footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:s
     <p>Church Street, Opposite to High Gates Hotel, Bengaluru 560001</p></div>
   <form id="form" novalidate>
     <p class="w" id="hint" hidden>Fill in your details, then press Send on WhatsApp.</p>
-    <label>Your name<input id="names" autocomplete="name" maxlength="80" required></label>
-    <label>Phone or WhatsApp<input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
+    <label>Your name *<input id="names" autocomplete="name" maxlength="80" required></label>
+    <label>Phone or WhatsApp *<input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
+    <label>Email<input id="email" type="email" autocomplete="email" inputmode="email" maxlength="120"></label>
     <label>Date<input id="date" type="date"></label>
-    <label>City or venue<input id="city" maxlength="120"></label>
+    <label class="w">City or venue<input id="city" maxlength="120"></label>
     <fieldset class="w"><legend>Wedding events to cover</legend><div class="chips" id="evs"></div></fieldset>
-    <fieldset class="w"><legend>Or another shoot</legend><div class="chips" id="others"></div></fieldset>
+    <fieldset class="w"><legend>Type of wedding</legend><div class="chips" id="trad"></div></fieldset>
+    <div class="w" id="others"></div>
     <fieldset class="w"><legend>What you’d like</legend><div class="chips" id="wants"></div></fieldset>
     <label class="w">Anything else<textarea id="note" rows="3" maxlength="1500"></textarea></label>
     <input id="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -286,7 +289,7 @@ footer p,footer .links{font-size:16px}footer .links{display:grid;justify-items:s
   <img src="assets/logo.webp" alt="DLens logo" width="150">
   <div class="who"><div class="big">Your Story. Our Lens.</div><p><span data-brand>DLens</span> Photography &amp; Videography</p></div>
   <div class="links"><a href="https://instagram.com/dlens6photography">Instagram @dlens6photography</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Church+Street+Opposite+High+Gates+Hotel+Bengaluru+560001">Church Street, Opposite to High Gates Hotel, Bengaluru 560001</a><button id="again">Open the temple doors again</button></div>
-  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.10</p>
+  <p class="end">Designed by <a href="https://noviravisuals.in">NoviraVisuals</a><br>Site version 1.0.13</p>
 </footer>
 
 <style>
@@ -353,11 +356,17 @@ const CONFIG = {
   // The 3D album uses these, in this order (upright, upright, wide, and so on)
   album: ['bride-smiling','mangalsutra','akshate','bride-marigold','marigold-couple','couple-garlands','mehendi','reception-kiss','reception-couple','bride-window','homa','stairs'],
   events: {
-    south: ['Nischitartha','Haldi','Mehendi','Oonjal','Muhurtham','Reception','Pre-wedding'],
-    north: ['Haldi','Mehendi','Sangeet','Pheras','Reception','Pre-wedding'],
-    both:  ['Engagement','Haldi','Mehendi','Sangeet','Oonjal','Muhurtham','Pheras','Reception','Pre-wedding']
+    south: ['Engagement','Wedding','Reception','Nischitartha','Haldi','Mehendi','Oonjal','Muhurtham','Pre-wedding','Post-wedding'],
+    north: ['Engagement','Wedding','Reception','Haldi','Mehendi','Sangeet','Pheras','Pre-wedding','Post-wedding'],
+    both:  ['Engagement','Wedding','Reception','Haldi','Mehendi','Sangeet','Oonjal','Muhurtham','Pheras','Pre-wedding','Post-wedding']
   },
-  others: ['Portraits','Maternity','Kids','Brand or product','Other event'],
+  // Enquiry form choices. Add or remove names here; don't use commas inside a name.
+  traditions: ['Kannada','Tamil','Telugu','Malayali','Brahmin','Christian','Muslim'],
+  others: {
+    'Family functions': ['Birthday','Baby shower','Puberty ceremony','House warming','Shashtiabdapurthi','Other event'],
+    'Portraits': ['Portraits','Maternity','Kids'],
+    'Business and property': ['Corporate event','Brand or product','Interiors','Construction','Industrial']
+  },
   wants: ['Photos','Films','Drone','Printed album']
 };
 {
@@ -367,7 +376,8 @@ const chip=(p,on)=>(v,i)=>`<label><input type="checkbox" id="${p}${i}" value="${
 const setStyle=v=>{document.body.dataset.style=v;$('evs').innerHTML=CONFIG.events[v].map((e,i)=>chip('ev-'+v,[])(e,i)).join('');try{localStorage.setItem('wedding-style',v)}catch{}dispatchEvent(new Event('stylechange'))};
 let st='south';try{st=localStorage.getItem('wedding-style')||st}catch{}if(!CONFIG.events[st])st='south';
 $('st-'+st).checked=true;setStyle(st);$('style').onchange=e=>setStyle(e.target.value);
-$('others').innerHTML=CONFIG.others.map(chip('ot',[])).join('');
+$('trad').innerHTML=CONFIG.traditions.map(chip('tr',[])).join('');
+$('others').innerHTML=Object.entries(CONFIG.others).map(([t,l],g)=>`<fieldset><legend>${t}</legend><div class="chips">${l.map(chip('ot'+g+'-',[])).join('')}</div></fieldset>`).join('');
 $('wants').innerHTML=CONFIG.wants.map(chip('wt',['Photos','Films'])).join('');
 const waLink=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
 $('contact').textContent=CONFIG.email?'Or write to '+CONFIG.email:'';
@@ -375,21 +385,25 @@ $('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAt
 document.querySelectorAll('#nav nav a').forEach(a=>a.addEventListener('click',()=>{if($('nav').classList.contains('open'))$('menu').click()}));
 const picked=id=>[...$(id).querySelectorAll('input:checked')].map(e=>e.value).join(', ');
 // The CRM has one shoot type per enquiry, so pick the closest and put every choice in the message.
-const shootType=()=>{const e=picked('evs').split(', ').filter(Boolean),o=picked('others').split(', ').filter(Boolean),only=k=>e.length&&e.every(x=>x===k);
-  if(only('Pre-wedding'))return 'Pre-Wedding';if(only('Nischitartha')||only('Engagement'))return 'Engagement';if(e.length)return 'Wedding';
-  return {Portraits:'Portraits',Maternity:'Maternity / Newborn',Kids:'Kids / Family','Brand or product':'Brand / Products','Other event':'Events'}[o[0]]||'Other'};
+const shootType=()=>{const e=picked('evs').split(', ').filter(Boolean),o=picked('others').split(', ').filter(Boolean),only=(...k)=>e.length&&e.every(x=>k.includes(x));
+  if(only('Pre-wedding'))return 'Pre-Wedding';if(only('Nischitartha','Engagement'))return 'Engagement';if(e.length||picked('trad'))return 'Wedding';
+  return {Portraits:'Portraits',Maternity:'Maternity / Newborn',Kids:'Kids / Family','Brand or product':'Brand / Products','Corporate event':'Events',Birthday:'Events','Baby shower':'Events','Puberty ceremony':'Events','House warming':'Events',Shashtiabdapurthi:'Events','Other event':'Events'}[o[0]]||'Other'};
+// The type of wedding, if picked, says more than the South/North switch at the top of the page
+const wedKind=()=>picked('trad')||styleName[document.body.dataset.style];
 const styleName={south:'South Indian',north:'North Indian',both:'South and North Indian'};
 // WhatsApp: the message is rebuilt whenever the form changes, so it always holds the visitor's choices
 const niceDate=v=>new Date(v+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
 const waText=()=>{const v=i=>$(i).value.trim(),e=picked('evs'),o=picked('others');
-  if(!v('names')&&!e&&!o&&!v('date')&&!v('city')&&!v('note'))return `Hi ${CONFIG.name}, I’d like to ask about a shoot.`;
-  return [`Hi ${CONFIG.name}, I’d like to check a date.`,'',v('names')&&`Name: ${v('names')}`,v('phone')&&`Phone: ${v('phone')}`,`Date: ${v('date')?niceDate(v('date')):'Not fixed yet'}`,v('city')&&`City or venue: ${v('city')}`,
-    e&&`Wedding style: ${styleName[document.body.dataset.style]}`,e&&`Wedding events: ${e}`,o&&`Other shoot: ${o}`,picked('wants')&&`Needs: ${picked('wants')}`,v('note')&&`Note: ${v('note')}`].filter(x=>x!==false&&x!==undefined&&(x||x==='')).filter((x,i)=>x||i===1).join('\n')};
+  if(!v('names')&&!v('email')&&!picked('trad')&&!e&&!o&&!v('date')&&!v('city')&&!v('note'))return `Hi ${CONFIG.name}, I’d like to ask about a shoot.`;
+  return [`Hi ${CONFIG.name}, I’d like to check a date.`,'',v('names')&&`Name: ${v('names')}`,v('phone')&&`Phone: ${v('phone')}`,v('email')&&`Email: ${v('email')}`,`Date: ${v('date')?niceDate(v('date')):'Not fixed yet'}`,v('city')&&`City or venue: ${v('city')}`,
+    (e||picked('trad'))&&`Type of wedding: ${wedKind()}`,e&&`Wedding events: ${e}`,o&&`Other shoot: ${o}`,picked('wants')&&`Needs: ${picked('wants')}`,v('note')&&`Note: ${v('note')}`].filter(x=>x!==false&&x!==undefined&&(x||x==='')).filter((x,i)=>x||i===1).join('\n')};
 const waFill=()=>{$('waSend').href=$('waSide').href=waLink(waText())};
 for(const t of['input','change'])$('form').addEventListener(t,waFill);addEventListener('stylechange',waFill);waFill();
-const chosen=()=>picked('evs')||picked('others');
+const chosen=()=>picked('evs')||picked('trad')||picked('others');
+const badEmail=()=>{const m=$('email').value.trim();return m&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)};
 $('waSend').onclick=e=>{waFill();const stop=(t,el)=>{e.preventDefault();$('sent').textContent=t;el.focus()};
   if($('names').value.trim().length<2)return stop('Please add your name.',$('names'));
+  if(badEmail())return stop('That email address doesn’t look right. Please check it.',$('email'));
   if(!chosen())return stop('Please choose the events or shoot you need.',$('evs').querySelector('input'));
   $('sent').textContent='WhatsApp opens with your details filled in. Press send there.'};
 $('chat').onclick=e=>{if(chosen()&&$('names').value.trim()){$('chat').href=waLink(waText());return}
@@ -398,15 +412,16 @@ $('form').onsubmit=async e=>{e.preventDefault();
   const name=$('names').value.trim(),phone=$('phone').value.trim(),say=t=>{$('sent').textContent=t};$('out').hidden=true;
   if(name.length<2){say('Please add your name.');$('names').focus();return}
   if(phone.replace(/\D/g,'').length<10){say('Please add a phone number we can call or WhatsApp.');$('phone').focus();return}
-  const details=[picked('evs')&&`Wedding events: ${picked('evs')} (${styleName[document.body.dataset.style]})`,picked('others')&&`Other shoot: ${picked('others')}`,picked('wants')&&`Wants: ${picked('wants')}`,$('note').value.trim()].filter(Boolean).join('\n');
-  const lead={name,phone,event_type:shootType(),event_date:$('date').value,venue:$('city').value.trim(),message:details,botcheck:$('hp').value};
+  if(badEmail()){say('That email address doesn’t look right. Please check it.');$('email').focus();return}
+  const details=[(picked('evs')||picked('trad'))&&`Type of wedding: ${wedKind()}`,picked('evs')&&`Wedding events: ${picked('evs')}`,picked('others')&&`Other shoot: ${picked('others')}`,picked('wants')&&`Wants: ${picked('wants')}`,$('note').value.trim()].filter(Boolean).join('\n');
+  const lead={name,phone,email:$('email').value.trim(),event_type:shootType(),event_date:$('date').value,venue:$('city').value.trim(),message:details,botcheck:$('hp').value};
   $('send').disabled=true;say('Sending…');
   try{const res=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)}),j=await res.json();
     if(res.ok&&j.ok){$('form').reset();waFill();say('Thanks! We’ll get back to you soon.');return}
     if(j.fields?.includes('phone')){say('That phone number doesn’t look right. Please check it.');$('phone').focus();return}
     throw 0}
   catch{ // the CRM could not be reached: give the visitor their message to send another way
-    const m=[`Hi ${CONFIG.name}, this is ${name}.`,lead.event_date&&`Date: ${new Date(lead.event_date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}`,lead.venue&&`Place: ${lead.venue}`,details,`Reach me on ${phone}`].filter(Boolean).join('\n');
+    const m=[`Hi ${CONFIG.name}, this is ${name}.`,lead.event_date&&`Date: ${new Date(lead.event_date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}`,lead.venue&&`Place: ${lead.venue}`,details,`Reach me on ${phone}`,lead.email&&`Email: ${lead.email}`].filter(Boolean).join('\n');
     say('Your enquiry couldn’t be sent from here. Please WhatsApp or email it to us instead.');$('wa').hidden=false;$('wa').href=waLink(waText());$('msg').textContent=m;$('out').hidden=false;$('mail').hidden=!CONFIG.email;
     $('mail').href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Enquiry from '+name)}&body=${encodeURIComponent(m)}`;$('outNote').textContent=`Email: ${CONFIG.email}`}
   finally{$('send').disabled=false}};
